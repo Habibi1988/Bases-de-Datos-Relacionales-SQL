@@ -37,6 +37,9 @@ La implementación SQL, los datos de prueba, las consultas y los objetos avanzad
 ### Estructura del repositorio
 ```text
 .
+├── databases/
+│   ├── jardineria/
+│   └── nomina/
 ├── exercises/
 │   ├── exercise-01-articles-and-orders/
 │   ├── exercise-02-sales-system/
