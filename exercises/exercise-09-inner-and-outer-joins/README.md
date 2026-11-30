@@ -134,4 +134,4 @@ It includes queries to:
 
 ### Notes
 
-The queries are written for MySQL. The query requesting product images has been adapted to the available structure of the `producto` table: the script returns the product name and description because the table does not contain an image column.
+The course databases are organized separately in the [`databases/`](../../databases/) folder. This exercise folder contains the exercise instructions, SQL scripts, and supporting documentation. The queries are written for MySQL. The query requesting product images has been adapted to the available structure of the `producto` table: the script returns the product name and description because the table does not contain an image column.
