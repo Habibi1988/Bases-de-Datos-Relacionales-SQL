@@ -57,7 +57,7 @@ Este ejercicio reúne 24 consultas SQL centradas en el cálculo de valores agreg
 
 ### Notas
 
-Los scripts SQL y la documentación complementaria se añadirán a esta carpeta a medida que se organicen y revisen.
+Las bases de datos del curso están organizadas por separado en la carpeta [`databases/`](../../databases/). Esta carpeta contiene los ejercicios y sus scripts SQL y documentación de apoyo.
 
 ---
 
@@ -116,4 +116,4 @@ This exercise contains 24 SQL queries focused on aggregate calculations, groupin
 
 ### Notes
 
-SQL scripts and supporting documentation will be added to this folder as they are organized and reviewed.
+The course databases are organized separately in the [`databases/`](../../databases/) folder. This folder contains the exercises, their SQL scripts, and supporting documentation.
