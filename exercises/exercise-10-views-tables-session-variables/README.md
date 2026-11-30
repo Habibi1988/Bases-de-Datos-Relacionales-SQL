@@ -1,6 +1,6 @@
 # Ejercicio 10 — Vistas, creación de tablas y variables de sesión
 
-[🇪🇸 Español](#español) | [🇬🇧 English](#english)
+[Español](#español) | [English](#english)
 
 ## Español
 
