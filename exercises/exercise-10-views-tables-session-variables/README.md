@@ -31,7 +31,7 @@ Esta carpeta contiene los ejercicios prácticos de SQL del Ejercicio 10, realiza
 
 ### Notas
 
-Los scripts SQL y la documentación de apoyo de este ejercicio se irán añadiendo a esta carpeta a medida que se completen los ejercicios.
+Las bases de datos del curso están organizadas por separado en la carpeta [`databases/`](../../databases/). Esta carpeta del ejercicio contiene los ejercicios, sus scripts SQL y la documentación de apoyo.
 
 ---
 
@@ -64,4 +64,4 @@ This folder contains the SQL practice exercises for Exercise 10, using the `jard
 
 ### Notes
 
-SQL scripts and supporting documentation for this exercise will be added to this folder as the exercises are completed.
+The course databases are organized separately in the [`databases/`](../../databases/) folder. This exercise folder contains the exercises, their SQL scripts, and supporting documentation.
