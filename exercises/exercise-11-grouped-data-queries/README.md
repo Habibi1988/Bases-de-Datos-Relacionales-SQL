@@ -1,6 +1,6 @@
 # Ejercicio 11 — Consultas de datos agrupados
 
-[🇪🇸 Español](#español) | [🇬🇧 English](#english)
+[Español](#español) | [English](#english)
 
 ## Español
 
