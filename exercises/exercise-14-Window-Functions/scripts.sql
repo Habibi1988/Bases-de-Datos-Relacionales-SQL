@@ -1,0 +1,2 @@
+-- Ejercicio 14. Windows Functions
+-- Utilizando la Base de Datos jardinería:
