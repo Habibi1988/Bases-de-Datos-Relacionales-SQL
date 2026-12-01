@@ -1,6 +1,13 @@
 -- Ejercicio 12. Operaciones de Conjunto 
 
--- 1. Crea la siguiente consulta de UNION con la tabla de cliente, empleado y oficina.
+-- 1. Crea la siguiente consulta de UNION con la tabla de cliente, empleado y oficina. 
+-- La consulta deberá tener los siguientes campos: inicial, id, contacto, tipo, teléfono. 
+
+--  El campo inicial será la inicial del apellido 
+--  El campo id será el pk del cliente/empleado. Usa la función LPAD() para rellenar con ceros a la izquierda 
+--  El campo contacto será la concatenación del nombre + el (los) apellidos 
+--  El campo tipo será un valor literal que indique el tipo de contacto  “cliente” o “empleado”. 
+--  El campo teléfono viene de la tabla cliente u oficina según el origen de datos. 
 
 USE jardineria;
 
