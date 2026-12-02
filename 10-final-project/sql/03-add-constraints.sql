@@ -256,12 +256,16 @@ DEALLOCATE PREPARE stmt;
 -- =====================================================
 
 SELECT
-    TABLE_NAME AS tabla,
-    CONSTRAINT_NAME AS restriccion,
-    CHECK_CLAUSE AS condicion
-FROM information_schema.CHECK_CONSTRAINTS
-WHERE CONSTRAINT_SCHEMA = DATABASE()
-ORDER BY TABLE_NAME, CONSTRAINT_NAME;
+    tc.TABLE_NAME AS tabla,
+    cc.CONSTRAINT_NAME AS restriccion,
+    cc.CHECK_CLAUSE AS condicion
+FROM information_schema.CHECK_CONSTRAINTS AS cc
+INNER JOIN information_schema.TABLE_CONSTRAINTS AS tc
+    ON cc.CONSTRAINT_SCHEMA = tc.CONSTRAINT_SCHEMA
+   AND cc.CONSTRAINT_NAME = tc.CONSTRAINT_NAME
+WHERE cc.CONSTRAINT_SCHEMA = DATABASE()
+  AND tc.CONSTRAINT_TYPE = 'CHECK'
+ORDER BY tc.TABLE_NAME, cc.CONSTRAINT_NAME;
 
 
 -- =====================================================
