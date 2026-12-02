@@ -360,9 +360,9 @@ SELECT
     ) + INTERVAL MOD(n * 37, 600) MINUTE,
     CASE WHEN MOD(n, 5) IN (0, 1) THEN 'Online' ELSE 'Tienda' END,
     CASE
-        WHEN MOD(n, 29) = 0 THEN 'Cancelada'
-        WHEN MOD(n, 13) = 0 THEN 'Pendiente'
-        ELSE 'Completada'
+        WHEN n <= 9000 THEN 'Completada'
+        WHEN MOD(n, 2) = 0 THEN 'Pendiente'
+        ELSE 'Cancelada'
     END,
     CASE WHEN MOD(n, 17) = 0 THEN NULL ELSE 1 + MOD(n * 23, 5000) END,
     1 + MOD(n * 11, 30)
