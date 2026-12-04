@@ -54,6 +54,22 @@ ORDER BY apellido;
 -- 3. Guarda la consulta como una vista llamada vista_bonos_del_mes.
 
 
+
+USE nomina;
+
+-- =========================================
+-- QUESTION 2: FUNCTION AND STORED PROCEDURE
+-- fx_bonos_mes
+-- =========================================
+
+-- 1. Add the bono column to empleado
+
+ALTER TABLE empleado
+ADD COLUMN bono DECIMAL(10,2) DEFAULT 0;
+
+
+-- 2. Create the Function: fx_bonos_mes
+
 DELIMITER $$
 
 DROP FUNCTION IF EXISTS fx_bonos_mes$$
@@ -70,10 +86,12 @@ NO SQL
 BEGIN
     DECLARE v_bono DECIMAL(10,2) DEFAULT 0;
 
+    -- Birthday bonus: 500 euros
     IF MONTH(p_fecha_nacimiento) = p_mes THEN
         SET v_bono = v_bono + 500;
     END IF;
 
+    -- Work anniversary bonus: 10% of salary
     IF MONTH(p_fecha_contrato) = p_mes THEN
         SET v_bono = v_bono + (p_sueldo * 0.10);
     END IF;
@@ -83,6 +101,9 @@ END$$
 
 DELIMITER ;
 
+
+-- 3. Test the Function
+
 SELECT fx_bonos_mes(
     3,
     '1990-03-15',
@@ -91,7 +112,12 @@ SELECT fx_bonos_mes(
 ) AS bono;
 
 
-CREATE PROCEDURE IF NOT EXISTS sp_actualizar_bonos_mes(IN p_mes INT)
+-- 4. Create the Stored Procedure:
+-- sp_actualizar_bonos_mes
+
+DROP PROCEDURE IF EXISTS sp_actualizar_bonos_mes;
+
+CREATE PROCEDURE sp_actualizar_bonos_mes(IN p_mes INT)
 MODIFIES SQL DATA
 UPDATE empleado
 SET bono = fx_bonos_mes(
@@ -102,17 +128,13 @@ SET bono = fx_bonos_mes(
 );
 
 
-SHOW PROCEDURE STATUS
-WHERE Db = 'nomina'
-AND Name = 'sp_actualizar_bonos_mes';
+-- 5. Execute the Stored Procedure
+-- Calculate bonuses for the current month
 
 CALL sp_actualizar_bonos_mes(MONTH(CURDATE()));
 
 
-
-SELECT pk_empleado, nombre, apellido, sueldo, bono
-FROM empleado
-ORDER BY bono DESC;
+-- 6. Verify the Results
 
 SELECT
     pk_empleado,
@@ -125,6 +147,10 @@ SELECT
 FROM empleado
 ORDER BY bono DESC;
 
+
+-- 7. Create the View:
+-- vista_bonos_del_mes
+
 CREATE OR REPLACE VIEW vista_bonos_del_mes AS
 SELECT
     pk_empleado AS codigo_empleado,
@@ -136,9 +162,13 @@ SELECT
     bono
 FROM empleado;
 
+
+-- 8. Test the View
+
 SELECT *
 FROM vista_bonos_del_mes
 ORDER BY bono DESC;
+
 
 
 -- 3. Guarda la consulta como una vista llamada vista_bonos_del_mes.
