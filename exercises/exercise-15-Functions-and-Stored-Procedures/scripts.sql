@@ -139,3 +139,43 @@ FROM empleado;
 SELECT *
 FROM vista_bonos_del_mes
 ORDER BY bono DESC;
+
+
+-- 3. Guarda la consulta como una vista llamada vista_bonos_del_mes.
+-- Utilizando la Base de Datos jardinería:
+-- Ejercicio 3: Stored Procedure sp_mayor_limite_credito(IN lc)
+-- Crea un Stored Procedure que devuelva el nombre de los clientes con un límite de Crédito
+-- superior al argumento lc del Stored Procedure.
+
+
+USE jardineria;
+
+-- =========================================
+-- QUESTION 3: STORED PROCEDURE
+-- sp_mayor_limite_credito
+-- =========================================
+
+-- 1. Create the Stored Procedure
+
+DROP PROCEDURE IF EXISTS sp_mayor_limite_credito;
+
+CREATE PROCEDURE sp_mayor_limite_credito(
+    IN lc DECIMAL(15,2)
+)
+SELECT nombre_cliente
+FROM cliente
+WHERE limite_credito > lc;
+
+-- 2. Execute the Stored Procedure
+
+CALL sp_mayor_limite_credito(30000);
+
+-- 3. Verify the results
+
+SELECT
+    pk_cliente,
+    nombre_cliente,
+    limite_credito
+FROM cliente
+WHERE limite_credito > 30000
+ORDER BY limite_credito DESC;
