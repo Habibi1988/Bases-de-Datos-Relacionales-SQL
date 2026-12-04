@@ -54,6 +54,88 @@ ORDER BY apellido;
 -- 3. Guarda la consulta como una vista llamada vista_bonos_del_mes.
 
 
-SELECT 
-    MONTH(fecha_nacimiento)
-    FROM empleado;
+DELIMITER $$
+
+DROP FUNCTION IF EXISTS fx_bonos_mes$$
+
+CREATE FUNCTION fx_bonos_mes(
+    p_mes INT,
+    p_fecha_nacimiento DATE,
+    p_fecha_contrato DATE,
+    p_sueldo DECIMAL(10,2)
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+NO SQL
+BEGIN
+    DECLARE v_bono DECIMAL(10,2) DEFAULT 0;
+
+    IF MONTH(p_fecha_nacimiento) = p_mes THEN
+        SET v_bono = v_bono + 500;
+    END IF;
+
+    IF MONTH(p_fecha_contrato) = p_mes THEN
+        SET v_bono = v_bono + (p_sueldo * 0.10);
+    END IF;
+
+    RETURN v_bono;
+END$$
+
+DELIMITER ;
+
+SELECT fx_bonos_mes(
+    3,
+    '1990-03-15',
+    '2020-03-10',
+    3000
+) AS bono;
+
+
+CREATE PROCEDURE IF NOT EXISTS sp_actualizar_bonos_mes(IN p_mes INT)
+MODIFIES SQL DATA
+UPDATE empleado
+SET bono = fx_bonos_mes(
+    p_mes,
+    fecha_nacimiento,
+    fecha_contrato,
+    sueldo
+);
+
+
+SHOW PROCEDURE STATUS
+WHERE Db = 'nomina'
+AND Name = 'sp_actualizar_bonos_mes';
+
+CALL sp_actualizar_bonos_mes(MONTH(CURDATE()));
+
+
+
+SELECT pk_empleado, nombre, apellido, sueldo, bono
+FROM empleado
+ORDER BY bono DESC;
+
+SELECT
+    pk_empleado,
+    nombre,
+    apellido,
+    sueldo,
+    fecha_nacimiento,
+    fecha_contrato,
+    bono
+FROM empleado
+ORDER BY bono DESC;
+
+CREATE OR REPLACE VIEW vista_bonos_del_mes AS
+SELECT
+    pk_empleado AS codigo_empleado,
+    CONCAT(nombre, ' ', apellido) AS nombre_apellidos,
+    MONTH(CURDATE()) AS mes_actual,
+    sueldo,
+    fecha_contrato,
+    fecha_nacimiento,
+    bono
+FROM empleado;
+
+SELECT *
+FROM vista_bonos_del_mes
+ORDER BY bono DESC;
