@@ -105,7 +105,7 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Cannot use an inactive product or variant';
     END IF;
-END$
+END$$
 
 
 CREATE TRIGGER trg_validar_detalle_venta_delete
@@ -124,7 +124,7 @@ BEGIN
             SET MESSAGE_TEXT =
             'Cannot delete details of a cancelled or completed sale';
     END IF;
-END$
+END$$
 
 DELIMITER ;
 
