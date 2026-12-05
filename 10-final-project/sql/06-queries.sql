@@ -419,6 +419,27 @@ GROUP BY s.pk_sucursal, s.nombre_sucursal, s.ciudad
 ORDER BY valor_estimado_inventario DESC;
 
 
+
+-- =====================================================
+-- QUERY 17. Stores with a high number of completed sales
+-- GROUP BY aggregates sales per store; HAVING filters
+-- groups after aggregation.
+-- =====================================================
+
+SELECT
+    s.pk_sucursal,
+    s.nombre_sucursal,
+    s.ciudad,
+    COUNT(v.pk_venta) AS ventas_completadas
+FROM SUCURSALES AS s
+INNER JOIN VENTAS AS v
+    ON s.pk_sucursal = v.fk_sucursal
+WHERE v.estado_venta = 'Completada'
+GROUP BY s.pk_sucursal, s.nombre_sucursal, s.ciudad
+HAVING COUNT(v.pk_venta) > 100
+ORDER BY ventas_completadas DESC;
+
+
 -- =====================================================
 -- FUNCTION COVERAGE
 -- This script demonstrates more than 10 different functions:
@@ -428,6 +449,7 @@ ORDER BY valor_estimado_inventario DESC;
 -- =====================================================
 
 -- =====================================================
+-- Total: 17 analytical queries.
 -- END OF SCRIPT 06
 -- Next script: 07-views.sql
 -- =====================================================
