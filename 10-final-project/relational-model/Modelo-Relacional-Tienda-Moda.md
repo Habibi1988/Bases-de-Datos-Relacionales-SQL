@@ -146,8 +146,11 @@ UNIQUE en `fk_venta` permite como máximo un registro de pago por venta. No obli
 - VARIANTES_PRODUCTO 1:N DETALLE_VENTA.
 - VENTAS 1:0..1 PAGOS.
 
-## Notas de implementación
-1. Los tipos y restricciones CHECK se implementarán y probarán en MySQL en una etapa posterior.
-2. La participación total y disjunta del ISA, y las reglas de mínimo una variante por producto y mínimo una línea por venta, necesitan controles adicionales (por ejemplo, lógica transaccional o triggers); no quedan garantizadas solo con las FK.
-3. El nombre de subcategoría se recomienda único dentro de su categoría.
-4. El esquema lógico contiene 15 tablas. La implementación SQL aún no se declara completada.
+## Notas de implementación y validación
+
+1. Las 15 tablas y las 10 restricciones CHECK descritas en los scripts SQL se han implementado y ejecutado en MySQL 8.4.13.
+2. La participación total y disjunta del ISA no queda garantizada por las FK actuales. Aunque los datos de prueba distribuyen los productos entre ROPA, CALZADO y COMPLEMENTOS sin solapamientos, las operaciones futuras también deben validar que un producto pertenezca a exactamente un subtipo.
+3. Las reglas de participación mínima —al menos una variante por producto y al menos una línea de detalle por venta— tampoco quedan garantizadas por las FK actuales. Deben controlarse mediante procedimientos transaccionales o lógica de aplicación si se requiere enforcement estricto.
+4. La unicidad de nombre de subcategoría dentro de su categoría se implementa mediante UNIQUE (fk_categoria, nombre_subcategoria).
+5. La vista REGISTROS_TABLAS se utilizó para comprobar los volúmenes de datos. Todas las tablas no consideradas de referencia superan el mínimo de 15 registros indicado en los requisitos del proyecto.
+6. El esquema lógico contiene 15 tablas. La implementación SQL principal se encuentra en la carpeta sql/; la revisión final de integridad y documentación continúa en curso.
