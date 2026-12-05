@@ -54,9 +54,10 @@ BEGIN
         ON p.pk_producto = vp.fk_producto
     WHERE v.pk_venta = NEW.fk_venta;
 
-    IF v_estado_venta = 'Cancelada' THEN
+    IF v_estado_venta IN ('Cancelada', 'Completada') THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Cannot add a detail to a cancelled sale';
+            SET MESSAGE_TEXT =
+            'Cannot add a detail to a cancelled or completed sale';
     END IF;
 
     IF v_estado_variante <> 'Activa'
@@ -90,9 +91,10 @@ BEGIN
         ON p.pk_producto = vp.fk_producto
     WHERE v.pk_venta = NEW.fk_venta;
 
-    IF v_estado_venta = 'Cancelada' THEN
+    IF v_estado_venta IN ('Cancelada', 'Completada') THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Cannot assign a detail to a cancelled sale';
+            SET MESSAGE_TEXT =
+            'Cannot modify details of a cancelled or completed sale';
     END IF;
 
     IF v_estado_variante <> 'Activa'
