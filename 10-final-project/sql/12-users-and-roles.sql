@@ -102,15 +102,24 @@ SELECT
 FROM mysql.user
 WHERE USER IN ('admin_tienda', 'usuario_tienda');
 
--- Review role assignments.
+-- Review role assignments (FROM_USER is the granted role).
 SELECT
     FROM_USER AS role_name,
     FROM_HOST AS role_host,
     TO_USER AS assigned_user,
     TO_HOST AS assigned_user_host,
-    DEFAULT_ROLE
+    WITH_ADMIN_OPTION
 FROM mysql.role_edges
 WHERE TO_USER IN ('admin_tienda', 'usuario_tienda');
+
+-- Review the default role activated at login.
+SELECT
+    USER,
+    HOST,
+    DEFAULT_ROLE_USER,
+    DEFAULT_ROLE_HOST
+FROM mysql.default_roles
+WHERE USER IN ('admin_tienda', 'usuario_tienda');
 
 -- Review the privileges granted to each role.
 SHOW GRANTS FOR 'rol_admin_tienda'@'%';
