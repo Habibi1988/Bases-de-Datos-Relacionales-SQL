@@ -49,7 +49,7 @@ BEGIN
         START TRANSACTION;
 
         UPDATE VENTAS AS v
-        SET v.estado_venta = 'Cancelada'
+        SET estado_venta = 'Cancelada'
         WHERE v.estado_venta = 'Pendiente'
           AND v.fecha_venta < v_fecha_limite
           AND NOT EXISTS (
