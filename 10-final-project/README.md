@@ -2,112 +2,212 @@
 
 ## Español
 
-### Identificación del proyecto
+### Identificación
 **Diseño e Implementación de una Base de Datos para la Gestión Omnicanal de Productos, Inventario y Ventas de una Tienda de Moda**
 
-Proyecto educativo independiente centrado en la gestión omnicanal de una tienda de moda.
+Proyecto académico desarrollado con MySQL 8.4.13 para modelar y gestionar productos, variantes, inventario, clientes, ventas y pagos en una tienda de moda con canales online y físicos.
 
-### Alcance y reglas de negocio aprobadas
+### Alcance y reglas de negocio
 - Especializaciones de producto: ROPA, CALZADO y COMPLEMENTOS.
-- Especialización ISA: **Total y Disjunta**; cada producto pertenece exactamente a uno de los tres subtipos.
+- El modelo conceptual define la especialización ISA como **Total y Disjunta**: cada producto debe pertenecer exactamente a uno de los tres subtipos.
 - Los públicos objetivo son independientes del tipo de producto: Hombre, Mujer, Unisex e Infantil.
-- Un producto puede dirigirse a varios públicos mediante `PRODUCTO_PUBLICO`.
-- Cada producto tiene una o más variantes; cada variante pertenece a un único producto y tiene un SKU único.
-- La talla y el color de una variante pueden ser NULL cuando no sean aplicables.
-- El inventario se controla por variante y sucursal física.
-- Cada pareja variante/sucursal tiene un único registro de inventario.
-- Las ventas en tienda pueden no tener un cliente identificado.
-- Cada venta está asociada a una sucursal física.
-- Los pedidos online son preparados y enviados desde una única sucursal física.
-- Una venta tiene una o más líneas de detalle y como máximo un registro de pago.
+- Un producto puede dirigirse a varios públicos mediante PRODUCTO_PUBLICO.
+- Cada variante pertenece a un producto y tiene un SKU único. Talla y color pueden ser NULL cuando no sean aplicables.
+- El inventario se controla por variante y sucursal; la combinación variante/sucursal es única.
+- Una venta en tienda puede no tener un cliente identificado.
+- Cada venta está asociada a una sucursal física, incluida la sucursal que prepara los pedidos online.
+- Una venta puede tener como máximo un registro de pago.
+- DETALLE_VENTA conserva el precio unitario y el IVA aplicados históricamente.
 
-### Modelo lógico aprobado
-El modelo relacional aprobado contiene **15 tablas**:
+**Nota de integridad:** algunas reglas de participación mínima del modelo conceptual —en particular, que todo producto tenga al menos una variante y toda venta al menos una línea de detalle— no quedan garantizadas únicamente por las claves foráneas actuales. La especialización ISA Total y Disjunta también requiere validación adicional. Estas limitaciones deben tenerse en cuenta al evaluar la implementación.
+
+### Modelo relacional
+El modelo contiene **15 tablas**:
 CATEGORIAS, SUBCATEGORIAS, PRODUCTOS, ROPA, CALZADO, COMPLEMENTOS, VARIANTES_PRODUCTO, PUBLICOS_OBJETIVO, PRODUCTO_PUBLICO, SUCURSALES, INVENTARIO, CLIENTES, VENTAS, DETALLE_VENTA y PAGOS.
 
-### Documentación y entregables
+### Implementación SQL
 
+Los scripts se encuentran en [sql/](sql/):
+
+| Script | Contenido |
+|---|---|
+| 01 | Creación de la base de datos |
+| 02 | Creación de las 15 tablas |
+| 03 | Restricciones CHECK |
+| 04 | Datos de referencia |
+| 05 | Datos de prueba |
+| 06 | 17 consultas analíticas y de selección |
+| 07 | Vistas de metadatos |
+| 08 | Dos funciones definidas por el usuario (UDF) |
+| 09 | Cuatro triggers |
+| 10 | Procedimiento almacenado transaccional |
+| 11 | Evento de mantenimiento diario |
+| 12 | Roles, usuarios y permisos |
+
+### Datos de prueba
+La ejecución verificada de la vista REGISTROS_TABLAS mostró:
+
+| Tabla | Registros |
+|---|---:|
+| PRODUCTOS | 1.000 |
+| ROPA | 400 |
+| CALZADO | 350 |
+| COMPLEMENTOS | 250 |
+| VARIANTES_PRODUCTO | 10.000 |
+| PRODUCTO_PUBLICO | 2.000 |
+| SUCURSALES | 30 |
+| INVENTARIO | 10.000 |
+| CLIENTES | 5.000 |
+| VENTAS | 10.000 |
+| DETALLE_VENTA | 25.000 |
+| PAGOS | 9.000 |
+
+Las tablas de referencia CATEGORIAS, SUBCATEGORIAS y PUBLICOS_OBJETIVO contienen 3, 9 y 4 registros, respectivamente. Todas las tablas no consideradas de referencia superan el mínimo de 15 registros establecido en los requisitos del proyecto.
+
+### Objetos y seguridad implementados
+- Vistas: INFO_TABLAS, REGISTROS_TABLAS y ESTRUCTURA_BBDD.
+- UDF: fn_calcular_precio_con_iva y fn_clasificar_stock.
+- Triggers: validación de detalles de venta y pagos, tanto en INSERT como en UPDATE.
+- Procedimiento: sp_mantenimiento_ventas_pendientes, que utiliza una transacción para cancelar ventas pendientes y no pagadas con más de 90 días.
+- Evento: ev_mantenimiento_ventas_diario, configurado para ejecutar el procedimiento cada día.
+- Roles: rol_admin_tienda y rol_usuario_tienda.
+- Usuarios: admin_tienda y usuario_tienda, con sus roles predeterminados.
+
+El evento aparece como ENABLED y el parámetro global event_scheduler se verificó como ON. La primera ejecución está programada para el 6 de diciembre de 2026; por ello, LAST_EXECUTED todavía aparecía como NULL durante la comprobación.
+
+### Documentación y entregables
 **Modelo conceptual**
-- [Diagrama Entidad–Relación (SVG)](er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf)
+- [Diagrama Entidad–Relación (PDF)](er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf)
 
 **Modelo lógico**
 - [Diagrama del Modelo Relacional (PDF)](relational-model/Modelo-Relacional-15-Tablas.pdf)
-- [Especificación completa del Modelo Relacional (Markdown)](relational-model/Modelo-Relacional-Tienda-Moda.md)
+- [Especificación del Modelo Relacional (Markdown)](relational-model/Modelo-Relacional-Tienda-Moda.md)
 
 **Normalización**
 - [Diagrama de normalización (SVG)](documentation/Normalizacion-Tienda-Moda.svg)
 - [Análisis de normalización (Markdown)](documentation/Normalizacion-Tienda-Moda.md)
 
-### Alcance del curso y estado
-El trabajo actual cubre el diseño conceptual y lógico. La implementación SQL, los datos de prueba, las consultas, las vistas, los triggers, los procedimientos almacenados, los eventos y los permisos corresponden a etapas posteriores y no se presentan como completados.
-
+### Estado del proyecto
 | Área | Estado |
 |---|---|
-| Alcance y reglas de negocio | Aprobado |
-| Modelo conceptual E/R | Aprobado; diagrama PDF publicado |
-| Modelo relacional (15 tablas) | Aprobado; diagrama y especificación publicados |
-| Análisis 1FN, 2FN y 3FN | Documentado; validación final tras implementar en MySQL |
-| DDL y restricciones MySQL | Pendiente |
-| Datos de prueba y consultas SQL | Pendiente |
-| Vistas, triggers, rutinas, eventos y seguridad | Pendiente |
+| Alcance y reglas de negocio | Documentado |
+| Modelo conceptual E/R | Diagrama PDF disponible; pendiente de revisión final |
+| Modelo relacional (15 tablas) | Diagrama y especificación disponibles; pendiente de cotejo final |
+| Análisis 1FN, 2FN y 3FN | Documentado |
+| DDL, restricciones y datos de prueba | Ejecutados en MySQL |
+| Consultas y vistas | Ejecutadas en MySQL |
+| UDF, triggers y procedimiento | Ejecutados en MySQL |
+| Evento y event_scheduler | Configuración verificada |
+| Roles, usuarios y permisos | Creación y asignaciones verificadas |
+| Revisión final de integridad y documentación | En curso |
 
 ### Curso
 - **Curso:** Programació amb SQL i bases de dades relacionals (IFCD47)
 - **Centro:** CIFO La Violeta, Barcelona
 
+---
 
 ## English
 
 ### Project identity
 **Design and Implementation of a Database for Omnichannel Product, Inventory and Sales Management in a Fashion Retail Store**
 
-An independent educational database design focused on omnichannel fashion retail operations.
+An academic project implemented with MySQL 8.4.13 to model products, variants, inventory, customers, sales and payments across online and physical retail channels.
 
-### Approved business scope and rules
+### Scope and business rules
 - Product specializations: ROPA, CALZADO and COMPLEMENTOS.
-- ISA specialization: **Total and Disjoint** — every product belongs to exactly one of the three subtypes.
-- Product audiences are separate from product types: Hombre, Mujer, Unisex and Infantil.
-- Products can target multiple audiences through `PRODUCTO_PUBLICO`.
-- Each product has one or more variants; each variant belongs to exactly one product and has a unique SKU.
-- Variant size (talla) and color may be NULL when not applicable.
-- Inventory is tracked by variant and physical store.
-- Each variant/store pair has one inventory record.
-- In-store sales may have no identified customer.
-- Every sale is associated with one physical store.
-- Online orders are fulfilled by one physical store.
-- A sale has one or more detail lines and at most one payment record.
+- The conceptual model defines the ISA specialization as **Total and Disjoint**: every product should belong to exactly one subtype.
+- Product audiences are independent of product type: Hombre, Mujer, Unisex and Infantil.
+- A product can target multiple audiences through PRODUCTO_PUBLICO.
+- Each variant belongs to one product and has a unique SKU. Size and color may be NULL when not applicable.
+- Inventory is tracked by variant and store; each variant/store pair is unique.
+- An in-store sale may have no identified customer.
+- Every sale is associated with a physical store, including the store fulfilling online orders.
+- A sale can have at most one payment record.
+- DETALLE_VENTA preserves the unit price and VAT rate applied at the time of sale.
 
-### Approved logical model
-The approved relational model contains **15 tables**:
+**Integrity note:** some minimum-participation rules in the conceptual model — particularly requiring every product to have at least one variant and every sale to have at least one detail line — are not guaranteed by the current foreign keys alone. The Total and Disjoint ISA rule also requires additional validation. These limitations should be considered when evaluating the implementation.
+
+### Relational model
+The database contains **15 tables**:
 CATEGORIAS, SUBCATEGORIAS, PRODUCTOS, ROPA, CALZADO, COMPLEMENTOS, VARIANTES_PRODUCTO, PUBLICOS_OBJETIVO, PRODUCTO_PUBLICO, SUCURSALES, INVENTARIO, CLIENTES, VENTAS, DETALLE_VENTA and PAGOS.
 
-### Documentation and deliverables
+### SQL implementation
 
+The scripts are available in [sql/](sql/):
+
+| Script | Contents |
+|---|---|
+| 01 | Database creation |
+| 02 | Creation of all 15 tables |
+| 03 | CHECK constraints |
+| 04 | Reference data |
+| 05 | Sample data |
+| 06 | 17 analytical and selection queries |
+| 07 | Metadata views |
+| 08 | Two user-defined functions (UDFs) |
+| 09 | Four triggers |
+| 10 | Transactional stored procedure |
+| 11 | Daily maintenance event |
+| 12 | Roles, users and privileges |
+
+### Sample data
+The verified REGISTROS_TABLAS view returned the following counts:
+
+| Table | Records |
+|---|---:|
+| PRODUCTOS | 1,000 |
+| ROPA | 400 |
+| CALZADO | 350 |
+| COMPLEMENTOS | 250 |
+| VARIANTES_PRODUCTO | 10,000 |
+| PRODUCTO_PUBLICO | 2,000 |
+| SUCURSALES | 30 |
+| INVENTARIO | 10,000 |
+| CLIENTES | 5,000 |
+| VENTAS | 10,000 |
+| DETALLE_VENTA | 25,000 |
+| PAGOS | 9,000 |
+
+The reference tables CATEGORIAS, SUBCATEGORIAS and PUBLICOS_OBJETIVO contain 3, 9 and 4 records, respectively. Every non-reference table exceeds the 15-record minimum specified in the project requirements.
+
+### Implemented database objects and security
+- Views: INFO_TABLAS, REGISTROS_TABLAS and ESTRUCTURA_BBDD.
+- UDFs: fn_calcular_precio_con_iva and fn_clasificar_stock.
+- Triggers: validation of sale details and payments on both INSERT and UPDATE.
+- Procedure: sp_mantenimiento_ventas_pendientes, which uses a transaction to cancel pending, unpaid sales older than 90 days.
+- Event: ev_mantenimiento_ventas_diario, configured to execute the procedure every day.
+- Roles: rol_admin_tienda and rol_usuario_tienda.
+- Users: admin_tienda and usuario_tienda, with their corresponding default roles.
+
+The event was verified as ENABLED and the global event_scheduler variable was verified as ON. Its first execution is scheduled for 6 December 2026; therefore, LAST_EXECUTED was still NULL when checked.
+
+### Documentation and deliverables
 **Conceptual model**
 - [Entity–Relationship diagram (PDF)](er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf)
 
 **Logical model**
 - [Relational Model diagram (PDF)](relational-model/Modelo-Relacional-15-Tablas.pdf)
-- [Full Relational Model specification (Markdown)](relational-model/Modelo-Relacional-Tienda-Moda.md)
+- [Relational Model specification (Markdown)](relational-model/Modelo-Relacional-Tienda-Moda.md)
 
 **Normalization**
-- [Normalization diagram (PDF)](documentation/Normalizacion-Tienda-Moda.svg)
+- [Normalization diagram (SVG)](documentation/Normalizacion-Tienda-Moda.svg)
 - [Normalization analysis (Markdown)](documentation/Normalizacion-Tienda-Moda.md)
 
-### Course scope and status
-The current work covers conceptual and logical database design. SQL implementation, sample data, queries, views, triggers, stored procedures, events and permissions belong to later stages and are not presented as completed.
-
+### Project status
 | Area | Status |
 |---|---|
-| Business scope and rules | Approved |
-| E/R conceptual model | Approved; PDF diagram published |
-| Relational model (15 tables) | Approved; diagram and specification published |
-| 1NF, 2NF and 3NF analysis | Documented; final validation follows MySQL implementation |
-| MySQL DDL and constraints | Planned |
-| Sample data and SQL queries | Planned |
-| Views, triggers, routines, events and security | Planned |
+| Business scope and rules | Documented |
+| E/R conceptual model | PDF diagram available; final review pending |
+| Relational model (15 tables) | Diagram and specification available; final cross-check pending |
+| 1NF, 2NF and 3NF analysis | Documented |
+| DDL, constraints and sample data | Executed in MySQL |
+| Queries and views | Executed in MySQL |
+| UDFs, triggers and procedure | Executed in MySQL |
+| Event and event_scheduler | Configuration verified |
+| Roles, users and privileges | Creation and assignments verified |
+| Final integrity and documentation review | In progress |
 
 ### Course
 - **Course:** Programació amb SQL i bases de dades relacionals (IFCD47)
 - **Institution:** CIFO La Violeta, Barcelona
-
