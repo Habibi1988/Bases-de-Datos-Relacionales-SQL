@@ -7,11 +7,13 @@
 -- Triggers:
 --   1. trg_validar_detalle_venta_insert
 --   2. trg_validar_detalle_venta_update
---   3. trg_validar_pago_insert
---   4. trg_validar_pago_update
+--   3. trg_validar_detalle_venta_delete
+--   4. trg_validar_pago_insert
+--   5. trg_validar_pago_update
 --
--- Rule A: A new or modified sale detail cannot belong to a
---         cancelled sale or use an inactive product/variant.
+-- Rule A: Sale details cannot be added, modified, or deleted
+--         for cancelled or completed sales.
+--         New/modified details cannot use inactive products/variants.
 -- Rule B: A payment can only be registered for a completed
 --         sale, and its amount must match the sale total.
 --
@@ -28,6 +30,7 @@ USE tienda_moda_omnicanal;
 
 DROP TRIGGER IF EXISTS trg_validar_detalle_venta_insert;
 DROP TRIGGER IF EXISTS trg_validar_detalle_venta_update;
+DROP TRIGGER IF EXISTS trg_validar_detalle_venta_delete;
 
 DELIMITER $$
 
@@ -102,13 +105,32 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Cannot use an inactive product or variant';
     END IF;
-END$$
+END$
+
+
+CREATE TRIGGER trg_validar_detalle_venta_delete
+BEFORE DELETE ON DETALLE_VENTA
+FOR EACH ROW
+BEGIN
+    DECLARE v_estado_venta VARCHAR(30);
+
+    SELECT estado_venta
+    INTO v_estado_venta
+    FROM VENTAS
+    WHERE pk_venta = OLD.fk_venta;
+
+    IF v_estado_venta IN ('Cancelada', 'Completada') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT =
+            'Cannot delete details of a cancelled or completed sale';
+    END IF;
+END$
 
 DELIMITER ;
 
 
 -- =====================================================
--- TRIGGERS 3 AND 4. Validate payments.
+-- TRIGGERS 4 AND 5. Validate payments.
 -- A payment must belong to a completed sale and match
 -- the total of its detail lines, including VAT.
 -- A tolerance of one cent is allowed for rounding.
