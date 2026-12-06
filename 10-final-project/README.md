@@ -39,7 +39,7 @@ Los scripts se encuentran en [sql/](sql/):
 | 06 | 17 consultas analíticas y de selección |
 | 07 | Vistas de metadatos |
 | 08 | Dos funciones definidas por el usuario (UDF) |
-| 09 | Cuatro triggers |
+| 09 | Cinco triggers |
 | 10 | Procedimiento almacenado transaccional |
 | 11 | Evento de mantenimiento diario |
 | 12 | Roles, usuarios y permisos |
@@ -67,7 +67,9 @@ Las tablas de referencia CATEGORIAS, SUBCATEGORIAS y PUBLICOS_OBJETIVO contienen
 ### Objetos y seguridad implementados
 - Vistas: INFO_TABLAS, REGISTROS_TABLAS y ESTRUCTURA_BBDD.
 - UDF: fn_calcular_precio_con_iva y fn_clasificar_stock.
-- Triggers: validación de detalles de venta y pagos, tanto en INSERT como en UPDATE.
+- Triggers: validación de detalles de venta en INSERT, UPDATE y DELETE; validación de pagos en INSERT y UPDATE.
+- Reglas de detalle: se permite añadir, modificar o eliminar líneas mientras la venta está Pendiente; se bloquean esas operaciones cuando está Completada o Cancelada.
+- Reglas de pago: solo se permite registrar o modificar pagos de ventas Completadas, con líneas de detalle y con un importe que coincida con el total de la venta incluido el IVA.
 - Procedimiento: sp_mantenimiento_ventas_pendientes, que utiliza una transacción para cancelar ventas pendientes y no pagadas con más de 90 días.
 - Evento: ev_mantenimiento_ventas_diario, configurado para ejecutar el procedimiento cada día.
 - Roles: rol_admin_tienda y rol_usuario_tienda.
@@ -96,7 +98,7 @@ El evento aparece como ENABLED y el parámetro global event_scheduler se verific
 | Análisis 1FN, 2FN y 3FN | Documentado |
 | DDL, restricciones y datos de prueba | Ejecutados en MySQL |
 | Consultas y vistas | Ejecutadas en MySQL |
-| UDF, triggers y procedimiento | Ejecutados en MySQL |
+| UDF, cinco triggers y procedimiento | Ejecutados en MySQL; pruebas funcionales de los triggers completadas |
 | Evento y event_scheduler | Configuración verificada |
 | Roles, usuarios y permisos | Creación y asignaciones verificadas |
 | Revisión final de integridad y documentación | En curso |
@@ -146,7 +148,7 @@ The scripts are available in [sql/](sql/):
 | 06 | 17 analytical and selection queries |
 | 07 | Metadata views |
 | 08 | Two user-defined functions (UDFs) |
-| 09 | Four triggers |
+| 09 | Five triggers |
 | 10 | Transactional stored procedure |
 | 11 | Daily maintenance event |
 | 12 | Roles, users and privileges |
@@ -174,7 +176,9 @@ The reference tables CATEGORIAS, SUBCATEGORIAS and PUBLICOS_OBJETIVO contain 3, 
 ### Implemented database objects and security
 - Views: INFO_TABLAS, REGISTROS_TABLAS and ESTRUCTURA_BBDD.
 - UDFs: fn_calcular_precio_con_iva and fn_clasificar_stock.
-- Triggers: validation of sale details and payments on both INSERT and UPDATE.
+- Triggers: validation of sale details on INSERT, UPDATE and DELETE; payment validation on INSERT and UPDATE.
+- Sale-detail rules: lines can be added, modified or deleted while a sale is Pendiente; these operations are blocked when the sale is Completada or Cancelada.
+- Payment rules: payments can only be inserted or updated for Completada sales that have detail lines, and the payment amount must match the sale total including VAT.
 - Procedure: sp_mantenimiento_ventas_pendientes, which uses a transaction to cancel pending, unpaid sales older than 90 days.
 - Event: ev_mantenimiento_ventas_diario, configured to execute the procedure every day.
 - Roles: rol_admin_tienda and rol_usuario_tienda.
@@ -203,7 +207,7 @@ The event was verified as ENABLED and the global event_scheduler variable was ve
 | 1NF, 2NF and 3NF analysis | Documented |
 | DDL, constraints and sample data | Executed in MySQL |
 | Queries and views | Executed in MySQL |
-| UDFs, triggers and procedure | Executed in MySQL |
+| UDFs, five triggers and procedure | Executed in MySQL; trigger functional tests completed |
 | Event and event_scheduler | Configuration verified |
 | Roles, users and privileges | Creation and assignments verified |
 | Final integrity and documentation review | In progress |
