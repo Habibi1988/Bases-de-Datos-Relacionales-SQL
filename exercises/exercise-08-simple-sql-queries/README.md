@@ -1,5 +1,21 @@
-# Exercise 8 – Simple SQL Queries
+# Ejercicio 8 — Consultas SQL sencillas | Exercise 8 — Simple SQL Queries
 
-SQL practice using the Jardinería database.
+[Español](#español) · [English](#english)
 
-The exercise statement is provided in `ejercicio08.pdf`, and solutions will be added in a SQL script.
+## Español
+
+Práctica de consultas SQL utilizando la base de datos `Jardinería`.
+
+### Material del ejercicio
+
+- El enunciado se encuentra en `ejercicio08.pdf`.
+- Las soluciones se incorporarán en un script SQL.
+
+## English
+
+SQL practice using the `Jardinería` database.
+
+### Exercise materials
+
+- The exercise statement is provided in `ejercicio08.pdf`.
+- Solutions will be added in a SQL script.
