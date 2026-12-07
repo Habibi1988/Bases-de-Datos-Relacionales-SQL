@@ -214,12 +214,6 @@ SELECT *
 FROM empleado
 WHERE sueldo BETWEEN 16000 AND 20000;
 
--- 25.Lista todos los empleados que tengan un sueldo entre 16.000€ y 20.000€. Utilizando el operador BETWEEN.
-
-SELECT *
-FROM empleado
-WHERE sueldo BETWEEN 16000 AND 20000;
-
 -- 26.Lista los empleados que tengan un sueldo mayor que 15.000€ y que el fk_departamento sea igual a 6.
 
 SELECT *
