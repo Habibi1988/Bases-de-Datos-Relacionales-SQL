@@ -2,6 +2,8 @@ USE nomina;
 
 DELIMITER //
 
+DROP FUNCTION IF EXISTS nombre_resumido//
+
 CREATE FUNCTION nombre_resumido(
     p_nombre VARCHAR(50),
     p_apellido VARCHAR(100)
@@ -65,7 +67,7 @@ USE nomina;
 -- 1. Add the bono column to empleado
 
 ALTER TABLE empleado
-ADD COLUMN bono DECIMAL(10,2) DEFAULT 0;
+ADD COLUMN IF NOT EXISTS bono DECIMAL(10,2) DEFAULT 0;
 
 
 -- 2. Create the Function: fx_bonos_mes
