@@ -25,14 +25,14 @@ Este directorio reúne los ejercicios prácticos de modelado de bases de datos y
 | [Ejercicio 9](exercise-09-inner-and-outer-joins/README.md) | INNER JOIN y OUTER JOIN |
 | [Ejercicio 10](exercise-10-views-tables-session-variables/README.md) | Vistas, tablas y variables de sesión |
 | [Ejercicio 11](exercise-11-grouped-data-queries/README.md) | Consultas con agrupaciones |
-| [Ejercicio 12](exercise-12-set-operations/scripts.sql) | Operaciones de conjuntos |
-| [Ejercicio 13](exercise-13-subqueries/scripts.sql) | Subconsultas y CTE |
-| [Ejercicio 14](exercise-14-Window-Functions/scripts.sql) | Funciones de ventana |
-| [Ejercicio 15](exercise-15-Functions-and-Stored-Procedures/scripts.sql) | Funciones y procedimientos almacenados |
-| [Ejercicio 16](exercise-16-Stored-Procedures-and-Control-Structures/scripts.sql) | Procedimientos y estructuras de control |
-| [Ejercicio 17](exercise-17-Cursors-and-Stored-Procedures/scripts.sql) | Cursores y procedimientos almacenados |
+| [Ejercicio 12](exercise-12-set-operations/README.md) | Operaciones de conjuntos |
+| [Ejercicio 13](exercise-13-subqueries/README.md) | Subconsultas y CTE |
+| [Ejercicio 14](exercise-14-Window-Functions/README.md) | Funciones de ventana |
+| [Ejercicio 15](exercise-15-Functions-and-Stored-Procedures/README.md) | Funciones y procedimientos almacenados |
+| [Ejercicio 16](exercise-16-Stored-Procedures-and-Control-Structures/README.md) | Procedimientos y estructuras de control |
+| [Ejercicio 17](exercise-17-Cursors-and-Stored-Procedures/README.md) | Cursores y procedimientos almacenados |
 
-**Nota:** El ejercicio 6 no está incluido actualmente en este repositorio. Los ejercicios 12–17 tienen su script SQL, pero todavía no cuentan con un README individual.
+**Nota:** El ejercicio 6 no está incluido actualmente en este repositorio. Los ejercicios 1–5 y 7–17 cuentan con un README individual y su material correspondiente.
 
 ## English
 
@@ -64,4 +64,4 @@ This directory contains practical database modelling and SQL programming exercis
 | [Exercise 16](exercise-16-Stored-Procedures-and-Control-Structures/scripts.sql) | Stored procedures and control structures |
 | [Exercise 17](exercise-17-Cursors-and-Stored-Procedures/scripts.sql) | Cursors and stored procedures |
 
-**Note:** Exercise 6 is not currently included in this repository. Exercises 12–17 have SQL scripts but do not yet have individual README files.
+**Note:** Exercise 6 is not currently included in this repository. Exercises 1–5 and 7–17 have individual README files and their corresponding materials.
