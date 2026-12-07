@@ -1,7 +1,13 @@
 
 -- ============================================================
--- EXERCISE 16 - STORED PROCEDURES
--- QUESTION 1: sp_empleados_departamento
+-- EXERCISE 16 - STORED PROCEDURES AND CONTROL STRUCTURES
+-- Database: nomina / jardineria
+-- ============================================================
+
+
+-- ============================================================
+-- QUESTION 1: EMPLOYEES BY DEPARTMENT
+-- Stored Procedure: sp_empleados_departamento
 -- Database: nomina
 -- ============================================================
 
@@ -20,26 +26,14 @@ Campos a devolver:
     - fk_departamento
     - nombre_departamento
 
-Si el departamento no existe, devolver el mensaje:
+Si el departamento no existe, devolver:
     'El departamento no existe'
 
-Si no hay empleados en el departamento, devolver el mensaje:
+Si no hay empleados en el departamento, devolver:
     'El departamento no tiene empleados'
-
-
-SOLUCIÓN:
-
-1. Comprobar si el departamento existe en la tabla departamento.
-2. Comprobar si existen empleados asociados a ese departamento.
-3. Si se cumplen ambas condiciones, devolver los datos de
-   los empleados mediante INNER JOIN.
 */
 
 USE nomina;
-
--- ============================================================
--- 1. CREATE STORED PROCEDURE
--- ============================================================
 
 DELIMITER $$
 
@@ -91,33 +85,57 @@ END$$
 
 DELIMITER ;
 
--- ============================================================
--- 2. TEST THE STORED PROCEDURE
--- ============================================================
+
+-- TESTS: QUESTION 1
 
 -- Test 1: Existing department with employees
--- Expected: List of employees belonging to department 1
 CALL sp_empleados_departamento(1);
 
 -- Test 2: Existing department without employees
--- Expected: 'El departamento no tiene empleados'
 CALL sp_empleados_departamento(8);
 
 -- Test 3: Non-existent department
--- Expected: 'El departamento no existe'
 CALL sp_empleados_departamento(9999);
 
+
 -- END OF QUESTION 1
+-- ============================================================
 
 
 
+-- ============================================================
+-- QUESTION 2: STOCK CLASSIFICATION
+-- Stored Procedure: sp_clasificar_stock_producto
+-- Database: jardineria
+-- Control Structure: IF / ELSEIF / ELSE
+-- ============================================================
+
+/*
+ENUNCIADO:
+
+Crear un Stored Procedure llamado
+sp_clasificar_stock_producto.
+
+Parámetros:
+    - codigo_producto (IN)
+    - estado_stock (OUT)
+
+Clasificar el stock según las siguientes condiciones:
+
+    cantidad_en_stock <= 0:
+        'Sin stock'
+
+    cantidad_en_stock entre 1 y 15:
+        'Stock bajo'
+
+    cantidad_en_stock > 15:
+        'Stock disponible'
+
+Si el producto no existe:
+    'Producto no encontrado'
+*/
 
 USE jardineria;
-
--- ============================================
-Question 2
--- Stored Procedure: sp_clasificar_stock_producto
--- ============================================
 
 DELIMITER $$
 
@@ -129,7 +147,10 @@ CREATE PROCEDURE sp_clasificar_stock_producto(
 )
 READS SQL DATA
 BEGIN
+
     DECLARE v_stock SMALLINT DEFAULT NULL;
+
+    -- Retrieve the product stock
 
     SET v_stock = (
         SELECT cantidad_en_stock
@@ -137,92 +158,88 @@ BEGIN
         WHERE pk_producto = p_codigo_producto
     );
 
+    -- Classify the stock
+
     IF v_stock IS NULL THEN
+
         SET p_estado_stock = 'Producto no encontrado';
 
     ELSEIF v_stock <= 0 THEN
+
         SET p_estado_stock = 'Sin stock';
 
     ELSEIF v_stock <= 15 THEN
+
         SET p_estado_stock = 'Stock bajo';
 
     ELSE
+
         SET p_estado_stock = 'Stock disponible';
+
     END IF;
 
 END$$
 
 DELIMITER ;
 
--- ============================================
--- TEST 1: Stock bajo
--- ============================================
 
+-- TESTS: QUESTION 2
+
+-- Test 1: Low stock
 CALL sp_clasificar_stock_producto('11679', @estado);
 SELECT @estado AS estado_stock;
 
--- ============================================
--- TEST 2: Stock disponible
--- ============================================
-
+-- Test 2: Available stock
 CALL sp_clasificar_stock_producto('AR-001', @estado);
 SELECT @estado AS estado_stock;
 
--- ============================================
--- TEST 3: Producto no encontrado
--- ============================================
-
+-- Test 3: Product not found
 CALL sp_clasificar_stock_producto('NO_EXISTE', @estado);
 SELECT @estado AS estado_stock;
 
+
 -- END OF QUESTION 2
+-- ============================================================
+
 
 
 -- ============================================================
--- QUESTION 3: CUSTOMER PAYMENT VOLUME CATEGORIZATION (CASE)
+-- QUESTION 3: CUSTOMER PAYMENT VOLUME CATEGORIZATION
+-- Stored Procedure: sp_evaluar_cliente_pagos
 -- Database: jardineria
+-- Control Structure: CASE
 -- ============================================================
 
 /*
 ENUNCIADO:
 
-Crea un Stored Procedure llamado sp_evaluar_cliente_pagos
+Crear un Stored Procedure llamado sp_evaluar_cliente_pagos
 que reciba el parámetro codigo_cliente y muestre un mensaje
 (SELECT) con:
 
-- El nombre del cliente.
-- El total acumulado pagado en la tabla pago.
-  Si no tiene pagos registrados, debe mostrar 0.
-- Su categoría según el importe total acumulado:
+    - El nombre del cliente.
+    - El total acumulado pagado en la tabla pago.
+      Si no tiene pagos registrados, debe mostrar 0.
+    - Su categoría según el importe total acumulado:
 
-    Menor de 1000:
-        'Cliente inicial'
+        Menor de 1000:
+            'Cliente inicial'
 
-    De 1000 a 10000 (inclusive):
-        'Cliente habitual'
+        De 1000 a 10000 (inclusive):
+            'Cliente habitual'
 
-    Mayor de 10000:
-        'Cliente VIP'
+        Mayor de 10000:
+            'Cliente VIP'
 
-Utiliza una estructura CASE para asignar la categoría.
+Utilizar una estructura CASE.
 
 NOTAS:
-- Utilizar COALESCE con SUM para devolver 0 cuando no
-  existan pagos registrados.
-- Utilizar IS NULL para comprobar si el cliente existe.
+    - Utilizar COALESCE con SUM para devolver 0 cuando no
+      existan pagos registrados.
+    - Utilizar IS NULL para comprobar si el cliente existe.
 */
 
-
--- ============================================================
--- 1. SELECT DATABASE
--- ============================================================
-
 USE jardineria;
-
-
--- ============================================================
--- 2. CREATE STORED PROCEDURE
--- ============================================================
 
 DELIMITER $$
 
@@ -235,17 +252,17 @@ READS SQL DATA
 BEGIN
 
     -- Declare local variables
+
     DECLARE v_cliente_encontrado INT DEFAULT NULL;
     DECLARE v_total_pagado DECIMAL(15,2) DEFAULT 0.00;
 
-
     -- Check whether the customer exists
+
     SET v_cliente_encontrado = (
         SELECT pk_cliente
         FROM cliente
         WHERE pk_cliente = p_codigo_cliente
     );
-
 
     IF v_cliente_encontrado IS NULL THEN
 
@@ -260,7 +277,6 @@ BEGIN
         INTO v_total_pagado
         FROM pago
         WHERE fk_cliente = p_codigo_cliente;
-
 
         -- Display customer name, total payments and category
 
@@ -288,61 +304,49 @@ END$$
 DELIMITER ;
 
 
--- ============================================================
--- 3. TEST STORED PROCEDURE
--- ============================================================
+-- TESTS: QUESTION 3
 
 -- Test 1: Customer without registered payments
--- Expected category: Cliente inicial
 CALL sp_evaluar_cliente_pagos(20);
 
-
 -- Test 2: Customer with payments below 1000
--- Expected category: Cliente inicial
 CALL sp_evaluar_cliente_pagos(9);
 
-
 -- Test 3: Customer with payments between 1000 and 10000
--- Expected category: Cliente habitual
 CALL sp_evaluar_cliente_pagos(13);
 
-
 -- Test 4: Customer with payments above 10000
--- Expected category: Cliente VIP
 CALL sp_evaluar_cliente_pagos(3);
 
-
 -- Test 5: Customer that does not exist
--- Expected message: El cliente no existe
 CALL sp_evaluar_cliente_pagos(9999);
 
+
 -- END OF QUESTION 3
+-- ============================================================
 
 
 
 -- ============================================================
--- QUESTION 4: CALENDAR GENERATION AND DETECTION OF DATES
--- WITHOUT ORDERS (REPEAT, PERMANENT TABLE, TEMPORARY TABLE)
+-- QUESTION 4: CALENDAR GENERATION USING REPEAT
+-- Stored Procedure: sp_generar_fechas_sin_pedidos
 -- Database: jardineria
+-- Control Structure: REPEAT
 -- ============================================================
 
 /*
 ENUNCIADO:
 
-Crea un Stored Procedure llamado sp_generar_fechas_sin_pedidos
+Crear un Stored Procedure llamado sp_generar_fechas_sin_pedidos
 que reciba como parámetro de entrada anio y realice las
 siguientes acciones:
 
 1. Crear una tabla permanente de calendario llamada
    calendario_fechas con una columna fecha de tipo DATE
-   como clave primaria (PRIMARY KEY).
-
-   Esta tabla debe conservar las fechas de distintos años
-   que se vayan cargando en ejecuciones sucesivas.
+   como clave primaria.
 
 2. Comprobar si existen registros en la tabla pedido
-   correspondientes al año recibido:
-   YEAR(fecha_pedido) = anio.
+   correspondientes al año recibido.
 
 3. Si hay pedidos en ese año, insertar todas las fechas
    desde el 1 de enero hasta el 31 de diciembre utilizando
@@ -350,30 +354,14 @@ siguientes acciones:
 
    Evitar duplicados mediante INSERT IGNORE.
 
-4. Si hay pedidos, crear o reemplazar una tabla temporal
-   llamada fechas_sin_pedidos que almacene:
-
+4. Crear una tabla temporal fechas_sin_pedidos con:
    - fecha: las fechas de ese año sin pedidos.
-   - dia_semana: nombre del día de la semana en español
-     y en minúsculas.
+   - dia_semana: nombre del día en español y minúsculas.
 
-   Ordenar los resultados por fecha.
-
-5. Si no hay pedidos en el año recibido, mostrar un mensaje
-   indicándolo.
+5. Si no hay pedidos en el año recibido, mostrar un mensaje.
 */
 
-
--- ============================================================
--- 1. SELECT DATABASE
--- ============================================================
-
 USE jardineria;
-
-
--- ============================================================
--- 2. CREATE STORED PROCEDURE
--- ============================================================
 
 DELIMITER //
 
@@ -386,18 +374,16 @@ MODIFIES SQL DATA
 BEGIN
 
     -- Declare local variables
+
     DECLARE v_hay_pedidos BOOLEAN DEFAULT FALSE;
     DECLARE v_fecha DATE;
     DECLARE v_fecha_fin DATE;
 
-
     -- 1. Create permanent calendar table
-    -- IF NOT EXISTS prevents recreating an existing table
 
     CREATE TABLE IF NOT EXISTS calendario_fechas (
         fecha DATE PRIMARY KEY
     );
-
 
     -- 2. Check whether orders exist for the given year
 
@@ -408,44 +394,39 @@ BEGIN
     )
     INTO v_hay_pedidos;
 
-
     IF v_hay_pedidos THEN
 
         -- 3. Set the first and last dates of the year
 
         SET v_fecha = STR_TO_DATE(
-            CONCAT(p_anio, '-01-01'),
-            '%Y-%m-%d'
+            CONCAT(p_anio, '-01-01'), '%Y-%m-%d'
         );
 
         SET v_fecha_fin = STR_TO_DATE(
-            CONCAT(p_anio, '-12-31'),
-            '%Y-%m-%d'
+            CONCAT(p_anio, '-12-31'), '%Y-%m-%d'
         );
 
-
-        -- 4. Generate all calendar dates using REPEAT
+        -- 4. Generate calendar dates using REPEAT
 
         REPEAT
 
             -- INSERT IGNORE prevents duplicate dates
+
             INSERT IGNORE INTO calendario_fechas (fecha)
             VALUES (v_fecha);
 
             -- Move to the next day
+
             SET v_fecha = DATE_ADD(
-                v_fecha,
-                INTERVAL 1 DAY
+                v_fecha, INTERVAL 1 DAY
             );
 
         UNTIL v_fecha > v_fecha_fin
         END REPEAT;
 
-
-        -- 5. Drop the previous temporary table if it exists
+        -- 5. Replace the previous temporary table
 
         DROP TEMPORARY TABLE IF EXISTS fechas_sin_pedidos;
-
 
         -- 6. Create temporary table with dates without orders
 
@@ -455,6 +436,7 @@ BEGIN
             c.fecha,
 
             -- Convert weekday number into Spanish weekday name
+
             ELT(
                 WEEKDAY(c.fecha) + 1,
                 'lunes',
@@ -476,17 +458,17 @@ BEGIN
 
         ORDER BY c.fecha;
 
-
         -- 7. Display dates without orders
 
         SELECT *
         FROM fechas_sin_pedidos
         ORDER BY fecha;
 
-
     ELSE
 
         -- 8. Display a message if no orders exist
+
+        DROP TEMPORARY TABLE IF EXISTS fechas_sin_pedidos;
 
         SELECT CONCAT(
             'No hay pedidos para el año ',
@@ -500,15 +482,12 @@ END//
 DELIMITER ;
 
 
--- ============================================================
--- 3. TEST STORED PROCEDURE
--- ============================================================
+-- TESTS: QUESTION 4
 
 -- Test 1: Generate calendar and find dates without orders
--- Year 2009 has 73 orders
+-- Year 2009 has orders
 
 CALL sp_generar_fechas_sin_pedidos(2009);
-
 
 -- Test 2: Check calendar dates for 2009
 -- Expected: 365 dates
@@ -520,14 +499,11 @@ SELECT
 FROM calendario_fechas
 WHERE YEAR(fecha) = 2009;
 
-
 -- Test 3: Count dates without orders
 -- Expected: 324 dates
 
-SELECT
-    COUNT(*) AS dias_sin_pedidos
+SELECT COUNT(*) AS dias_sin_pedidos
 FROM fechas_sin_pedidos;
-
 
 -- Test 4: Display all dates without orders
 
@@ -535,19 +511,22 @@ SELECT *
 FROM fechas_sin_pedidos
 ORDER BY fecha;
 
-
 -- Test 5: Check a year without orders
 -- Expected: No hay pedidos para el año 2010
 
 CALL sp_generar_fechas_sin_pedidos(2010);
 
+
 -- END OF QUESTION 4
+-- ============================================================
 
 
 
 -- ============================================================
--- QUESTION 5: CALENDAR GENERATION USING WHILE LOOP
+-- QUESTION 5: CALENDAR GENERATION USING WHILE
+-- Stored Procedure: sp_generar_fechas_sin_pedidos_while
 -- Database: jardineria
+-- Control Structure: WHILE
 -- ============================================================
 
 /*
@@ -569,17 +548,7 @@ Nombre del procedimiento:
 sp_generar_fechas_sin_pedidos_while
 */
 
-
--- ============================================================
--- 1. SELECT DATABASE
--- ============================================================
-
 USE jardineria;
-
-
--- ============================================================
--- 2. CREATE STORED PROCEDURE
--- ============================================================
 
 DELIMITER //
 
@@ -592,18 +561,19 @@ MODIFIES SQL DATA
 BEGIN
 
     -- Declare local variables
+
     DECLARE v_hay_pedidos BOOLEAN DEFAULT FALSE;
     DECLARE v_fecha DATE;
     DECLARE v_fecha_fin DATE;
 
-
     -- 1. Create permanent calendar table
+
     CREATE TABLE IF NOT EXISTS calendario_fechas (
         fecha DATE PRIMARY KEY
     );
 
-
     -- 2. Check whether orders exist for the given year
+
     SELECT EXISTS (
         SELECT 1
         FROM pedido
@@ -611,10 +581,10 @@ BEGIN
     )
     INTO v_hay_pedidos;
 
-
     IF v_hay_pedidos THEN
 
-        -- 3. Set first and last dates of the year
+        -- 3. Set the first and last dates of the year
+
         SET v_fecha = STR_TO_DATE(
             CONCAT(p_anio, '-01-01'), '%Y-%m-%d'
         );
@@ -623,33 +593,36 @@ BEGIN
             CONCAT(p_anio, '-12-31'), '%Y-%m-%d'
         );
 
-
         -- 4. Generate calendar dates using WHILE
+
         WHILE v_fecha <= v_fecha_fin DO
 
             -- Insert date without creating duplicates
+
             INSERT IGNORE INTO calendario_fechas (fecha)
             VALUES (v_fecha);
 
             -- Move to the next day
+
             SET v_fecha = DATE_ADD(
                 v_fecha, INTERVAL 1 DAY
             );
 
         END WHILE;
 
+        -- 5. Replace the previous temporary table
 
-        -- 5. Replace temporary result table
         DROP TEMPORARY TABLE IF EXISTS fechas_sin_pedidos;
 
-
         -- 6. Create temporary table with dates without orders
+
         CREATE TEMPORARY TABLE fechas_sin_pedidos AS
 
         SELECT
             c.fecha,
 
             -- Convert weekday number into Spanish weekday name
+
             ELT(
                 WEEKDAY(c.fecha) + 1,
                 'lunes',
@@ -671,16 +644,18 @@ BEGIN
 
         ORDER BY c.fecha;
 
-
         -- 7. Display dates without orders
+
         SELECT *
         FROM fechas_sin_pedidos
         ORDER BY fecha;
 
-
     ELSE
 
-        -- 8. Display message if no orders exist
+        -- 8. Display a message if no orders exist
+
+        DROP TEMPORARY TABLE IF EXISTS fechas_sin_pedidos;
+
         SELECT CONCAT(
             'No hay pedidos para el año ',
             p_anio
@@ -693,13 +668,11 @@ END//
 DELIMITER ;
 
 
--- ============================================================
--- 3. TEST STORED PROCEDURE
--- ============================================================
+-- TESTS: QUESTION 5
 
 -- Test 1: Generate calendar and find dates without orders
-CALL sp_generar_fechas_sin_pedidos_while(2009);
 
+CALL sp_generar_fechas_sin_pedidos_while(2009);
 
 -- Test 2: Check calendar dates for 2009
 -- Expected: 365 dates
@@ -711,13 +684,11 @@ SELECT
 FROM calendario_fechas
 WHERE YEAR(fecha) = 2009;
 
-
 -- Test 3: Count dates without orders
 -- Expected: 324 dates
 
 SELECT COUNT(*) AS dias_sin_pedidos
 FROM fechas_sin_pedidos;
-
 
 -- Test 4: Display dates without orders
 
@@ -725,6 +696,200 @@ SELECT *
 FROM fechas_sin_pedidos
 ORDER BY fecha;
 
+-- Test 5: Check a year without orders
+-- Expected: No hay pedidos para el año 2010
+
+CALL sp_generar_fechas_sin_pedidos_while(2010);
+
+
 -- END OF QUESTION 5
+-- ============================================================
 
 
+
+-- ============================================================
+-- QUESTION 6: CALENDAR GENERATION USING LOOP
+-- Stored Procedure: sp_generar_fechas_sin_pedidos_loop
+-- Database: jardineria
+-- Control Structure: LOOP
+-- ============================================================
+
+/*
+ENUNCIADO:
+
+Rehacer el procedimiento del ejercicio anterior utilizando
+un bucle LOOP, con una etiqueta y la sentencia LEAVE para
+salir al superar el 31 de diciembre.
+
+Mantener el resto de la lógica y la salida esperada.
+
+Nombre del procedimiento:
+sp_generar_fechas_sin_pedidos_loop
+*/
+
+USE jardineria;
+
+DELIMITER //
+
+DROP PROCEDURE IF EXISTS sp_generar_fechas_sin_pedidos_loop//
+
+CREATE PROCEDURE sp_generar_fechas_sin_pedidos_loop(
+    IN p_anio INT
+)
+MODIFIES SQL DATA
+BEGIN
+
+    -- Declare local variables
+
+    DECLARE v_hay_pedidos BOOLEAN DEFAULT FALSE;
+    DECLARE v_fecha DATE;
+    DECLARE v_fecha_fin DATE;
+
+    -- 1. Create permanent calendar table
+
+    CREATE TABLE IF NOT EXISTS calendario_fechas (
+        fecha DATE PRIMARY KEY
+    );
+
+    -- 2. Check whether orders exist for the given year
+
+    SELECT EXISTS (
+        SELECT 1
+        FROM pedido
+        WHERE YEAR(fecha_pedido) = p_anio
+    )
+    INTO v_hay_pedidos;
+
+    IF v_hay_pedidos THEN
+
+        -- 3. Set the first and last dates of the year
+
+        SET v_fecha = STR_TO_DATE(
+            CONCAT(p_anio, '-01-01'), '%Y-%m-%d'
+        );
+
+        SET v_fecha_fin = STR_TO_DATE(
+            CONCAT(p_anio, '-12-31'), '%Y-%m-%d'
+        );
+
+        -- 4. Generate calendar dates using LOOP
+        -- LEAVE exits when the date passes December 31
+
+        bucle_fechas: LOOP
+
+            IF v_fecha > v_fecha_fin THEN
+                LEAVE bucle_fechas;
+            END IF;
+
+            -- Insert date without creating duplicates
+
+            INSERT IGNORE INTO calendario_fechas (fecha)
+            VALUES (v_fecha);
+
+            -- Move to the next day
+
+            SET v_fecha = DATE_ADD(
+                v_fecha, INTERVAL 1 DAY
+            );
+
+        END LOOP bucle_fechas;
+
+        -- 5. Replace the previous temporary table
+
+        DROP TEMPORARY TABLE IF EXISTS fechas_sin_pedidos;
+
+        -- 6. Create temporary table with dates without orders
+
+        CREATE TEMPORARY TABLE fechas_sin_pedidos AS
+
+        SELECT
+            c.fecha,
+
+            -- Convert weekday number into Spanish weekday name
+
+            ELT(
+                WEEKDAY(c.fecha) + 1,
+                'lunes',
+                'martes',
+                'miércoles',
+                'jueves',
+                'viernes',
+                'sábado',
+                'domingo'
+            ) AS dia_semana
+
+        FROM calendario_fechas AS c
+
+        LEFT JOIN pedido AS p
+            ON c.fecha = DATE(p.fecha_pedido)
+
+        WHERE YEAR(c.fecha) = p_anio
+          AND p.fecha_pedido IS NULL
+
+        ORDER BY c.fecha;
+
+        -- 7. Display dates without orders
+
+        SELECT *
+        FROM fechas_sin_pedidos
+        ORDER BY fecha;
+
+    ELSE
+
+        -- 8. Display a message if no orders exist
+
+        DROP TEMPORARY TABLE IF EXISTS fechas_sin_pedidos;
+
+        SELECT CONCAT(
+            'No hay pedidos para el año ',
+            p_anio
+        ) AS mensaje;
+
+    END IF;
+
+END//
+
+DELIMITER ;
+
+
+-- TESTS: QUESTION 6
+
+-- Test 1: Generate calendar and find dates without orders
+
+CALL sp_generar_fechas_sin_pedidos_loop(2009);
+
+-- Test 2: Check calendar dates for 2009
+-- Expected: 365 dates
+
+SELECT
+    COUNT(*) AS total_fechas,
+    MIN(fecha) AS primera_fecha,
+    MAX(fecha) AS ultima_fecha
+FROM calendario_fechas
+WHERE YEAR(fecha) = 2009;
+
+-- Test 3: Count dates without orders
+-- Expected: 324 dates
+
+SELECT COUNT(*) AS dias_sin_pedidos
+FROM fechas_sin_pedidos;
+
+-- Test 4: Display dates without orders
+
+SELECT *
+FROM fechas_sin_pedidos
+ORDER BY fecha;
+
+-- Test 5: Check a year without orders
+-- Expected: No hay pedidos para el año 2010
+
+CALL sp_generar_fechas_sin_pedidos_loop(2010);
+
+
+-- END OF QUESTION 6
+-- ============================================================
+
+
+-- ============================================================
+-- END OF EXERCISE 16
+-- ============================================================
