@@ -49,7 +49,7 @@ SELECT
     total,
     SUM(total) OVER (
         PARTITION BY fk_cliente
-        ORDER BY forma_pago
+        ORDER BY fecha_pago
         RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW 
     ) AS acumulado_rango
 FROM pago
