@@ -15,6 +15,7 @@ Este directorio reúne los ejercicios prácticos de modelado de bases de datos y
 | [Ejercicio 3](exercise-03-roads/README.md) | Carreteras | Diagrama E/R, modelo relacional y SQL |
 | [Ejercicio 4](exercise-04-flight-system/README.md) | Sistema de vuelos | Diagramas y documentación |
 | [Ejercicio 5](exercise-05-freight-transport/README.md) | Transporte de mercancías | Diagrama E/R y modelo relacional |
+| [Ejercicio 6](exercise-06-tables-triggers-and-inserts/README.md) | Tablas, triggers e inserción de registros | README y script SQL |
 
 ### Ejercicios de programación SQL
 
@@ -32,7 +33,7 @@ Este directorio reúne los ejercicios prácticos de modelado de bases de datos y
 | [Ejercicio 16](exercise-16-Stored-Procedures-and-Control-Structures/README.md) | Procedimientos y estructuras de control |
 | [Ejercicio 17](exercise-17-Cursors-and-Stored-Procedures/README.md) | Cursores y procedimientos almacenados |
 
-**Nota:** El ejercicio 6 no está incluido actualmente en este repositorio. Los ejercicios 1–5 y 7–17 cuentan con un README individual y su material correspondiente.
+**Nota:** Los ejercicios 1–17 cuentan con un README individual, excepto que el apartado 6 del enunciado requiere todavía el documento del Ejercicio 5 de UF2 para completarse.
 
 ## English
 
@@ -47,6 +48,7 @@ This directory contains practical database modelling and SQL programming exercis
 | [Exercise 3](exercise-03-roads/README.md) | Roads | E/R diagram, relational model and SQL |
 | [Exercise 4](exercise-04-flight-system/README.md) | Flight System | Diagrams and documentation |
 | [Exercise 5](exercise-05-freight-transport/README.md) | Freight Transport | E/R diagram and relational model |
+| [Exercise 6](exercise-06-tables-triggers-and-inserts/README.md) | Tables, triggers and data insertion | README and SQL script |
 
 ### SQL programming exercises
 
@@ -57,11 +59,11 @@ This directory contains practical database modelling and SQL programming exercis
 | [Exercise 9](exercise-09-inner-and-outer-joins/README.md) | INNER JOIN and OUTER JOIN |
 | [Exercise 10](exercise-10-views-tables-session-variables/README.md) | Views, tables and session variables |
 | [Exercise 11](exercise-11-grouped-data-queries/README.md) | Grouped data queries |
-| [Exercise 12](exercise-12-set-operations/scripts.sql) | Set operations |
-| [Exercise 13](exercise-13-subqueries/scripts.sql) | Subqueries and CTEs |
-| [Exercise 14](exercise-14-Window-Functions/scripts.sql) | Window functions |
-| [Exercise 15](exercise-15-Functions-and-Stored-Procedures/scripts.sql) | Functions and stored procedures |
-| [Exercise 16](exercise-16-Stored-Procedures-and-Control-Structures/scripts.sql) | Stored procedures and control structures |
-| [Exercise 17](exercise-17-Cursors-and-Stored-Procedures/scripts.sql) | Cursors and stored procedures |
+| [Exercise 12](exercise-12-set-operations/README.md) | Set operations |
+| [Exercise 13](exercise-13-subqueries/README.md) | Subqueries and CTEs |
+| [Exercise 14](exercise-14-Window-Functions/README.md) | Window functions |
+| [Exercise 15](exercise-15-Functions-and-Stored-Procedures/README.md) | Functions and stored procedures |
+| [Exercise 16](exercise-16-Stored-Procedures-and-Control-Structures/README.md) | Stored procedures and control structures |
+| [Exercise 17](exercise-17-Cursors-and-Stored-Procedures/README.md) | Cursors and stored procedures |
 
-**Note:** Exercise 6 is not currently included in this repository. Exercises 1–5 and 7–17 have individual README files and their corresponding materials.
+**Note:** Exercises 1–17 have individual README files. Part 6 of the Exercise 6 assignment still requires the UF2 Exercise 5 specification before it can be completed.
