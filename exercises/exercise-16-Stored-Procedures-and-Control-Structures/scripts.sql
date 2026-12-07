@@ -107,6 +107,74 @@ CALL sp_empleados_departamento(8);
 -- Expected: 'El departamento no existe'
 CALL sp_empleados_departamento(9999);
 
+
+
+
+
+
+USE jardineria;
+
+-- ============================================
+-- Exercise 16 - Question 2
+-- Stored Procedure: sp_clasificar_stock_producto
+-- ============================================
+
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS sp_clasificar_stock_producto$$
+
+CREATE PROCEDURE sp_clasificar_stock_producto(
+    IN p_codigo_producto VARCHAR(15),
+    OUT p_estado_stock VARCHAR(30)
+)
+READS SQL DATA
+BEGIN
+    DECLARE v_stock SMALLINT DEFAULT NULL;
+
+    SET v_stock = (
+        SELECT cantidad_en_stock
+        FROM producto
+        WHERE pk_producto = p_codigo_producto
+    );
+
+    IF v_stock IS NULL THEN
+        SET p_estado_stock = 'Producto no encontrado';
+
+    ELSEIF v_stock <= 0 THEN
+        SET p_estado_stock = 'Sin stock';
+
+    ELSEIF v_stock <= 15 THEN
+        SET p_estado_stock = 'Stock bajo';
+
+    ELSE
+        SET p_estado_stock = 'Stock disponible';
+    END IF;
+
+END$$
+
+DELIMITER ;
+
+-- ============================================
+-- TEST 1: Stock bajo
+-- ============================================
+
+CALL sp_clasificar_stock_producto('11679', @estado);
+SELECT @estado AS estado_stock;
+
+-- ============================================
+-- TEST 2: Stock disponible
+-- ============================================
+
+CALL sp_clasificar_stock_producto('AR-001', @estado);
+SELECT @estado AS estado_stock;
+
+-- ============================================
+-- TEST 3: Producto no encontrado
+-- ============================================
+
+CALL sp_clasificar_stock_producto('NO_EXISTE', @estado);
+SELECT @estado AS estado_stock;
+
 -- ============================================================
 -- END OF QUESTION 1
 -- ============================================================
