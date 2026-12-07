@@ -107,7 +107,7 @@ CALL sp_empleados_departamento(8);
 -- Expected: 'El departamento no existe'
 CALL sp_empleados_departamento(9999);
 
-
+-- END OF QUESTION 1
 
 
 
@@ -115,7 +115,7 @@ CALL sp_empleados_departamento(9999);
 USE jardineria;
 
 -- ============================================
--- Exercise 16 - Question 2
+Question 2
 -- Stored Procedure: sp_clasificar_stock_producto
 -- ============================================
 
@@ -175,6 +175,147 @@ SELECT @estado AS estado_stock;
 CALL sp_clasificar_stock_producto('NO_EXISTE', @estado);
 SELECT @estado AS estado_stock;
 
+-- END OF QUESTION 2
+
+
 -- ============================================================
--- END OF QUESTION 1
+-- QUESTION 3: CUSTOMER PAYMENT VOLUME CATEGORIZATION (CASE)
+-- Database: jardineria
 -- ============================================================
+
+/*
+ENUNCIADO:
+
+Crea un Stored Procedure llamado sp_evaluar_cliente_pagos
+que reciba el parámetro codigo_cliente y muestre un mensaje
+(SELECT) con:
+
+- El nombre del cliente.
+- El total acumulado pagado en la tabla pago.
+  Si no tiene pagos registrados, debe mostrar 0.
+- Su categoría según el importe total acumulado:
+
+    Menor de 1000:
+        'Cliente inicial'
+
+    De 1000 a 10000 (inclusive):
+        'Cliente habitual'
+
+    Mayor de 10000:
+        'Cliente VIP'
+
+Utiliza una estructura CASE para asignar la categoría.
+
+NOTAS:
+- Utilizar COALESCE con SUM para devolver 0 cuando no
+  existan pagos registrados.
+- Utilizar IS NULL para comprobar si el cliente existe.
+*/
+
+
+-- ============================================================
+-- 1. SELECT DATABASE
+-- ============================================================
+
+USE jardineria;
+
+
+-- ============================================================
+-- 2. CREATE STORED PROCEDURE
+-- ============================================================
+
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS sp_evaluar_cliente_pagos$$
+
+CREATE PROCEDURE sp_evaluar_cliente_pagos(
+    IN p_codigo_cliente INT
+)
+READS SQL DATA
+BEGIN
+
+    -- Declare local variables
+    DECLARE v_cliente_encontrado INT DEFAULT NULL;
+    DECLARE v_total_pagado DECIMAL(15,2) DEFAULT 0.00;
+
+
+    -- Check whether the customer exists
+    SET v_cliente_encontrado = (
+        SELECT pk_cliente
+        FROM cliente
+        WHERE pk_cliente = p_codigo_cliente
+    );
+
+
+    IF v_cliente_encontrado IS NULL THEN
+
+        SELECT 'El cliente no existe' AS mensaje;
+
+    ELSE
+
+        -- Calculate the total amount paid by the customer
+        -- COALESCE returns 0.00 when SUM returns NULL
+
+        SELECT COALESCE(SUM(total), 0.00)
+        INTO v_total_pagado
+        FROM pago
+        WHERE fk_cliente = p_codigo_cliente;
+
+
+        -- Display customer name, total payments and category
+
+        SELECT
+            c.nombre_cliente,
+            v_total_pagado AS total_pagado,
+
+            CASE
+                WHEN v_total_pagado < 1000
+                    THEN 'Cliente inicial'
+
+                WHEN v_total_pagado <= 10000
+                    THEN 'Cliente habitual'
+
+                ELSE 'Cliente VIP'
+            END AS categoria
+
+        FROM cliente AS c
+        WHERE c.pk_cliente = p_codigo_cliente;
+
+    END IF;
+
+END$$
+
+DELIMITER ;
+
+
+-- ============================================================
+-- 3. TEST STORED PROCEDURE
+-- ============================================================
+
+-- Test 1: Customer without registered payments
+-- Expected category: Cliente inicial
+CALL sp_evaluar_cliente_pagos(20);
+
+
+-- Test 2: Customer with payments below 1000
+-- Expected category: Cliente inicial
+CALL sp_evaluar_cliente_pagos(9);
+
+
+-- Test 3: Customer with payments between 1000 and 10000
+-- Expected category: Cliente habitual
+CALL sp_evaluar_cliente_pagos(13);
+
+
+-- Test 4: Customer with payments above 10000
+-- Expected category: Cliente VIP
+CALL sp_evaluar_cliente_pagos(3);
+
+
+-- Test 5: Customer that does not exist
+-- Expected message: El cliente no existe
+CALL sp_evaluar_cliente_pagos(9999);
+
+-- END OF QUESTION 3
+
+
