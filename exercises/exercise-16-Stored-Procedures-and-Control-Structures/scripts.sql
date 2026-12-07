@@ -545,3 +545,186 @@ CALL sp_generar_fechas_sin_pedidos(2010);
 
 
 
+-- ============================================================
+-- QUESTION 5: CALENDAR GENERATION USING WHILE LOOP
+-- Database: jardineria
+-- ============================================================
+
+/*
+ENUNCIADO:
+
+Rehacer el procedimiento del ejercicio anterior usando un
+bucle WHILE ... DO ... END WHILE en lugar de REPEAT,
+manteniendo exactamente el resto de la lógica:
+
+- Comprobar si existen pedidos para el año recibido.
+- Crear la tabla permanente calendario_fechas.
+- Evitar fechas duplicadas.
+- Crear la tabla temporal fechas_sin_pedidos.
+- Mostrar las fechas sin pedidos y el día de la semana
+  en español y en minúsculas.
+- Mostrar un mensaje si no hay pedidos.
+
+Nombre del procedimiento:
+sp_generar_fechas_sin_pedidos_while
+*/
+
+
+-- ============================================================
+-- 1. SELECT DATABASE
+-- ============================================================
+
+USE jardineria;
+
+
+-- ============================================================
+-- 2. CREATE STORED PROCEDURE
+-- ============================================================
+
+DELIMITER //
+
+DROP PROCEDURE IF EXISTS sp_generar_fechas_sin_pedidos_while//
+
+CREATE PROCEDURE sp_generar_fechas_sin_pedidos_while(
+    IN p_anio INT
+)
+MODIFIES SQL DATA
+BEGIN
+
+    -- Declare local variables
+    DECLARE v_hay_pedidos BOOLEAN DEFAULT FALSE;
+    DECLARE v_fecha DATE;
+    DECLARE v_fecha_fin DATE;
+
+
+    -- 1. Create permanent calendar table
+    CREATE TABLE IF NOT EXISTS calendario_fechas (
+        fecha DATE PRIMARY KEY
+    );
+
+
+    -- 2. Check whether orders exist for the given year
+    SELECT EXISTS (
+        SELECT 1
+        FROM pedido
+        WHERE YEAR(fecha_pedido) = p_anio
+    )
+    INTO v_hay_pedidos;
+
+
+    IF v_hay_pedidos THEN
+
+        -- 3. Set first and last dates of the year
+        SET v_fecha = STR_TO_DATE(
+            CONCAT(p_anio, '-01-01'), '%Y-%m-%d'
+        );
+
+        SET v_fecha_fin = STR_TO_DATE(
+            CONCAT(p_anio, '-12-31'), '%Y-%m-%d'
+        );
+
+
+        -- 4. Generate calendar dates using WHILE
+        WHILE v_fecha <= v_fecha_fin DO
+
+            -- Insert date without creating duplicates
+            INSERT IGNORE INTO calendario_fechas (fecha)
+            VALUES (v_fecha);
+
+            -- Move to the next day
+            SET v_fecha = DATE_ADD(
+                v_fecha, INTERVAL 1 DAY
+            );
+
+        END WHILE;
+
+
+        -- 5. Replace temporary result table
+        DROP TEMPORARY TABLE IF EXISTS fechas_sin_pedidos;
+
+
+        -- 6. Create temporary table with dates without orders
+        CREATE TEMPORARY TABLE fechas_sin_pedidos AS
+
+        SELECT
+            c.fecha,
+
+            -- Convert weekday number into Spanish weekday name
+            ELT(
+                WEEKDAY(c.fecha) + 1,
+                'lunes',
+                'martes',
+                'miércoles',
+                'jueves',
+                'viernes',
+                'sábado',
+                'domingo'
+            ) AS dia_semana
+
+        FROM calendario_fechas AS c
+
+        LEFT JOIN pedido AS p
+            ON c.fecha = DATE(p.fecha_pedido)
+
+        WHERE YEAR(c.fecha) = p_anio
+          AND p.fecha_pedido IS NULL
+
+        ORDER BY c.fecha;
+
+
+        -- 7. Display dates without orders
+        SELECT *
+        FROM fechas_sin_pedidos
+        ORDER BY fecha;
+
+
+    ELSE
+
+        -- 8. Display message if no orders exist
+        SELECT CONCAT(
+            'No hay pedidos para el año ',
+            p_anio
+        ) AS mensaje;
+
+    END IF;
+
+END//
+
+DELIMITER ;
+
+
+-- ============================================================
+-- 3. TEST STORED PROCEDURE
+-- ============================================================
+
+-- Test 1: Generate calendar and find dates without orders
+CALL sp_generar_fechas_sin_pedidos_while(2009);
+
+
+-- Test 2: Check calendar dates for 2009
+-- Expected: 365 dates
+
+SELECT
+    COUNT(*) AS total_fechas,
+    MIN(fecha) AS primera_fecha,
+    MAX(fecha) AS ultima_fecha
+FROM calendario_fechas
+WHERE YEAR(fecha) = 2009;
+
+
+-- Test 3: Count dates without orders
+-- Expected: 324 dates
+
+SELECT COUNT(*) AS dias_sin_pedidos
+FROM fechas_sin_pedidos;
+
+
+-- Test 4: Display dates without orders
+
+SELECT *
+FROM fechas_sin_pedidos
+ORDER BY fecha;
+
+-- END OF QUESTION 5
+
+
