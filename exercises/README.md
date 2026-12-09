@@ -32,8 +32,9 @@ Este directorio reúne los ejercicios prácticos de modelado de bases de datos y
 | [Ejercicio 15](exercise-15-Functions-and-Stored-Procedures/README.md) | Funciones y procedimientos almacenados |
 | [Ejercicio 16](exercise-16-Stored-Procedures-and-Control-Structures/README.md) | Procedimientos y estructuras de control |
 | [Ejercicio 17](exercise-17-Cursors-and-Stored-Procedures/README.md) | Cursores y procedimientos almacenados |
+| [Ejercicio 18](exercise-18-Stored-Procedures-and-Transactions/README.md) | Procedimientos almacenados y transacciones |
 
-**Nota:** Los ejercicios 1–17 cuentan con un README individual, excepto que el apartado 6 del enunciado requiere todavía el documento del Ejercicio 5 de UF2 para completarse.
+**Nota:** Los ejercicios 1–18 cuentan con un README individual, excepto que el apartado 6 del enunciado requiere todavía el documento del Ejercicio 5 de UF2 para completarse.
 
 ## English
 
@@ -65,5 +66,6 @@ This directory contains practical database modelling and SQL programming exercis
 | [Exercise 15](exercise-15-Functions-and-Stored-Procedures/README.md) | Functions and stored procedures |
 | [Exercise 16](exercise-16-Stored-Procedures-and-Control-Structures/README.md) | Stored procedures and control structures |
 | [Exercise 17](exercise-17-Cursors-and-Stored-Procedures/README.md) | Cursors and stored procedures |
+| [Exercise 18](exercise-18-Stored-Procedures-and-Transactions/README.md) | Stored procedures and transactions |
 
-**Note:** Exercises 1–17 have individual README files. Part 6 of the Exercise 6 assignment still requires the UF2 Exercise 5 specification before it can be completed.
+**Note:** Exercises 1–18 have individual README files. Part 6 of the Exercise 6 assignment still requires the UF2 Exercise 5 specification before it can be completed.
