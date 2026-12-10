@@ -34,8 +34,7 @@ Este directorio reúne los ejercicios prácticos de modelado de bases de datos y
 | [Ejercicio 17](exercise-17-Cursors-and-Stored-Procedures/README.md) | Cursores y procedimientos almacenados |
 | [Ejercicio 18](exercise-18-Stored-Procedures-and-Transactions/README.md) | Procedimientos almacenados y transacciones |
 | [Ejercicio 19](exercise-19-MySQL-User-Management/README.md) | Gestión de usuarios y privilegios |
-
-**Nota:** Los ejercicios 1–18 cuentan con un README individual, excepto que el apartado 6 del enunciado requiere todavía el documento del Ejercicio 5 de UF2 para completarse.
+| [Ejercicio 20](exercise-20-MySQL-Events/README.md) | Eventos programados de MySQL |
 
 ## English
 
@@ -69,5 +68,4 @@ This directory contains practical database modelling and SQL programming exercis
 | [Exercise 17](exercise-17-Cursors-and-Stored-Procedures/README.md) | Cursors and stored procedures |
 | [Exercise 18](exercise-18-Stored-Procedures-and-Transactions/README.md) | Stored procedures and transactions |
 | [Exercise 19](exercise-19-MySQL-User-Management/README.md) | MySQL user management and privileges |
-
-**Note:** Exercises 1–19 have individual README files. Part 6 of the Exercise 6 assignment still requires the UF2 Exercise 5 specification before it can be completed.
+| [Exercise 20](exercise-20-MySQL-Events/README.md) | MySQL scheduled events |
