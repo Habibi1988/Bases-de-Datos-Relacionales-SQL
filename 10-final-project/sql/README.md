@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta carpeta contiene los scripts SQL de creación, carga, consulta y administración de la base de datos del proyecto final: **Gestión Omnicanal de una Tienda de Moda**.
+Esta carpeta contiene los scripts SQL de creación, carga, consulta, diagnóstico y administración de la base de datos del proyecto final: **Gestión Omnicanal de una Tienda de Moda**.
 
 La base de datos se llama `tienda_moda_omnicanal`, utiliza MySQL 8.4.13 y contiene 15 tablas.
 
@@ -25,9 +25,15 @@ La base de datos se llama `tienda_moda_omnicanal`, utiliza MySQL 8.4.13 y contie
 | [11-events.sql](11-events.sql) | Evento programado de mantenimiento diario |
 | [12-users-and-roles.sql](12-users-and-roles.sql) | Creación de roles, usuarios y asignación de permisos |
 
+### Documentación complementaria
+
+- [Matriz de trazabilidad IFCD47](../documentation/Matriz-Trazabilidad-IFCD47.md)
+- [Plan de pruebas y validación](../documentation/Plan-Pruebas-y-Validacion.md)
+- [Guía de instalación y ejecución](../documentation/Guia-Instalacion-y-Ejecucion.md)
+
 ### Orden de ejecución
 
-Los scripts están numerados para reflejar sus dependencias. En una instalación nueva, ejecútalos en orden del 01 al 12. Los scripts de creación y carga de datos utilizan comprobaciones de existencia o mecanismos de inserción repetible en los casos previstos; aun así, revisa el contenido de cada script antes de volver a ejecutarlo en una base de datos que ya tenga datos.
+Los scripts están numerados para reflejar sus dependencias. En una instalación nueva, ejecuta del 01 al 12 en orden. Los scripts 13 y 14 son complementarios: el 13 amplía las consultas y el 14 realiza comprobaciones de solo lectura. Los scripts de creación y carga de datos utilizan comprobaciones de existencia o mecanismos de inserción repetible en los casos previstos; aun así, revisa el contenido de cada script antes de volver a ejecutarlo en una base de datos que ya tenga datos.
 
 ### Requisitos y comprobaciones
 
