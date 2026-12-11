@@ -25,12 +25,15 @@ USE tienda_moda_omnicanal;
 
 CREATE OR REPLACE VIEW info_tablas AS
 SELECT
-    TABLE_NAME AS nombre_tabla,
+    TABLE_NAME AS `Tabla`,
+    COLUMN_NAME AS `Campo`,
+    DATA_TYPE AS `Tipo`,
+    CHARACTER_MAXIMUM_LENGTH AS `Tamano`,
+    COLUMN_KEY AS `Claves`,
+    COLUMN_COMMENT AS `Comentarios del campo`,
     ORDINAL_POSITION AS posicion_columna,
-    COLUMN_NAME AS nombre_columna,
-    COLUMN_TYPE AS tipo_dato,
+    COLUMN_TYPE AS tipo_completo,
     IS_NULLABLE AS permite_null,
-    COLUMN_KEY AS tipo_clave,
     COLUMN_DEFAULT AS valor_por_defecto,
     EXTRA AS atributos_adicionales
 FROM INFORMATION_SCHEMA.COLUMNS
@@ -124,7 +127,7 @@ WHERE ROUTINE_SCHEMA = DATABASE();
 
 SELECT *
 FROM info_tablas
-ORDER BY nombre_tabla, posicion_columna;
+ORDER BY `Tabla`, posicion_columna;
 
 SELECT *
 FROM registros_tablas
