@@ -8,9 +8,9 @@
 <title>Tienda de Moda Omnicanal | Proyecto SQL</title>
 <style>
 :root{--ink:#17231f;--muted:#66736d;--paper:#f5f4ee;--white:#fffefa;--green:#205b48;--green2:#2c765d;--mint:#b8dfc9;--gold:#c49a5a;--navy:#101c2a;--line:#dce2da;--soft:#eaf1eb;--code:#0b1421;--shadow:0 18px 48px rgba(27,48,38,.09);--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:var(--green2);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.site-header{position:sticky;top:0;z-index:20;background:rgba(16,28,42,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-weight:800;letter-spacing:.11em;font-size:.82rem;color:#fff;white-space:nowrap}.brand span{color:var(--mint)}.navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.navlinks a{color:#d8e4de;font-size:.86rem}.navlinks a:hover{color:#fff}.nav-cta{border:1px solid rgba(184,223,201,.55);border-radius:999px;padding:7px 13px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(55,124,91,.38),transparent 36%),linear-gradient(125deg,#101c2a 0%,#142b2b 62%,#1d493a 100%);color:#fff;padding:84px 0 74px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(90deg,transparent,#000)}.hero-inner{position:relative;z-index:1;max-width:850px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--mint);font-size:.77rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.045em;margin:20px 0 18px;max-width:900px}.hero .lead{max-width:720px;color:#d9e6df;font-size:1.13rem}.hero-meta{margin-top:24px;color:#c2d4ca;font-size:.91rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:10px;border:1px solid rgba(255,255,255,.26);color:#fff;font-weight:700;font-size:.91rem;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);text-decoration:none;background:rgba(255,255,255,.1)}.btn.primary{background:#d9eddf;color:#163d30;border-color:#d9eddf}.btn.primary:hover{background:#fff}.hero-note{font-size:.78rem;color:#b9c9c0;margin-top:14px}.stats{position:relative;z-index:2;margin-top:-30px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:19px 20px;box-shadow:var(--shadow)}.stat strong{display:block;color:var(--green);font-size:1.85rem;line-height:1.2;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:.83rem}.section{padding:76px 0}.section.alt{background:var(--white)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.kicker{color:var(--green2);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.section h2{font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.15;letter-spacing:-.035em;margin:7px 0 0}.section-intro{max-width:620px;color:var(--muted);margin:0}.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}.panel h3{margin:0 0 10px;font-size:1.12rem}.panel p{color:var(--muted);margin:0 0 12px}.callout{border-left:3px solid var(--gold);background:#f8f3e8;padding:15px 18px;border-radius:0 10px 10px 0;color:#5e5546;font-size:.9rem;margin-top:18px}.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tag{border:1px solid #d5e2d8;background:#f1f7f1;color:#315d49;border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:650}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #e8ece6;white-space:nowrap}th{background:#edf3ed;color:#315d49;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}tr:last-child td{border-bottom:0}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.table-caption{color:var(--muted);font-size:.8rem;margin:10px 0 0}.table-groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}.table-group h3{font-size:1rem;margin:0 0 12px}.table-chips{display:flex;flex-wrap:wrap;gap:8px}.table-chip{background:#f0f4ef;border:1px solid #dbe5dc;border-radius:9px;padding:8px 10px;font-size:.81rem;font-weight:650;color:#315744}.diagram-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{display:flex;flex-direction:column;min-height:190px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:var(--shadow)}.resource .resource-type{font-size:.72rem;color:var(--gold);font-weight:850;letter-spacing:.1em}.resource h3{margin:10px 0 7px;font-size:1.04rem}.resource p{color:var(--muted);font-size:.87rem;margin:0 0 18px}.resource a{margin-top:auto;font-size:.86rem;font-weight:750}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px}.step b{display:block;color:var(--gold);font-size:.75rem;letter-spacing:.1em;margin-bottom:7px}.step strong{display:block;font-size:.96rem}.step span{display:block;color:var(--muted);font-size:.82rem;margin-top:5px}.script-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.script{display:flex;align-items:center;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 15px}.script-no{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:var(--soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:.8rem}.script div{min-width:0;flex:1}.script strong{display:block;font-size:.87rem}.script span{display:block;color:var(--muted);font-size:.76rem}.script a{font-size:.8rem;font-weight:750;white-space:nowrap}.query-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.query-search{flex:1;min-width:230px;border:1px solid var(--line);border-radius:10px;background:var(--white);padding:11px 13px;color:var(--ink)}.query-count{font-size:.83rem;color:var(--muted)}.query-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.query-card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.query-top{display:flex;justify-content:space-between;align-items:center}.query-number{font-weight:850;color:var(--green);font-size:.78rem}.query-tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#8b754e}.query-card h3{font-size:1rem;line-height:1.35;margin:10px 0 5px}.query-card p{color:var(--muted);font-size:.82rem;margin:0 0 13px}.query-card details{border-top:1px solid #e7ece5;padding-top:10px}.query-card summary{cursor:pointer;color:var(--green2);font-weight:750;font-size:.82rem}.code-toolbar{display:flex;justify-content:space-between;align-items:center;margin:10px 0 7px;color:#aab8c7;font-size:.73rem}.copy-btn{border:1px solid #43536a;background:#1a2a3d;color:#e5efe9;border-radius:7px;padding:5px 9px;font-size:.73rem;cursor:pointer}.copy-btn:hover{background:#29435a}pre{overflow:auto;background:var(--code);color:#e4edf5;border-radius:10px;padding:15px;font-size:.76rem;line-height:1.65;max-height:420px;tab-size:4}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.object{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:19px}.object b{display:block;color:var(--green);font-size:1.45rem}.object strong{font-size:.95rem}.object p{color:var(--muted);font-size:.81rem;margin:5px 0 0}.status-list{display:grid;gap:10px}.status-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid #e9eee7}.status-row:last-child{border-bottom:0}.status-dot{width:9px;height:9px;border-radius:50%;background:#c49a5a;margin-top:8px;flex:0 0 9px}.status-dot.done{background:#39845f}.status-row strong{display:block;font-size:.9rem}.status-row span{display:block;color:var(--muted);font-size:.81rem}.footer{background:var(--navy);color:#c3d0c8;padding:30px 0}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.83rem}.footer a{color:var(--mint)}.backtop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;box-shadow:0 6px 20px #0002;font-weight:800;z-index:10}.empty{display:none;color:var(--muted);font-size:.9rem;padding:15px}.small{font-size:.8rem;color:var(--muted)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:var(--green2);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.site-header{position:sticky;top:0;z-index:20;background:rgba(16,28,42,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-weight:800;letter-spacing:.11em;font-size:.82rem;color:#fff;white-space:nowrap}.brand span{color:var(--mint)}.navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.navlinks a{color:#d8e4de;font-size:.86rem}.navlinks a:hover{color:#fff}.nav-cta{border:1px solid rgba(184,223,201,.55);border-radius:999px;padding:7px 13px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(55,124,91,.38),transparent 36%),linear-gradient(125deg,#101c2a 0%,#142b2b 62%,#1d493a 100%);color:#fff;padding:84px 0 74px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(90deg,transparent,#000)}.hero-inner{position:relative;z-index:1;max-width:850px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--mint);font-size:.77rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.045em;margin:20px 0 18px;max-width:900px}.hero .lead{max-width:720px;color:#d9e6df;font-size:1.13rem}.hero-meta{margin-top:24px;color:#c2d4ca;font-size:.91rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:10px;border:1px solid rgba(255,255,255,.26);color:#fff;font-weight:700;font-size:.91rem;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);text-decoration:none;background:rgba(255,255,255,.1)}.btn.primary{background:#d9eddf;color:#163d30;border-color:#d9eddf}.btn.primary:hover{background:#fff}.hero-note{font-size:.78rem;color:#b9c9c0;margin-top:14px}.stats{position:relative;z-index:2;margin-top:-30px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:19px 20px;box-shadow:var(--shadow)}.stat strong{display:block;color:var(--green);font-size:1.85rem;line-height:1.2;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:.83rem}.section{padding:76px 0}.section.alt{background:var(--white)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.kicker{color:var(--green2);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.section h2{font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.15;letter-spacing:-.035em;margin:7px 0 0}.section-intro{max-width:620px;color:var(--muted);margin:0}.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}.panel h3{margin:0 0 10px;font-size:1.12rem}.panel p{color:var(--muted);margin:0 0 12px}.callout{border-left:3px solid var(--gold);background:#f8f3e8;padding:15px 18px;border-radius:0 10px 10px 0;color:#5e5546;font-size:.9rem;margin-top:18px}.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tag{border:1px solid #d5e2d8;background:#f1f7f1;color:#315d49;border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:650}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #e8ece6;white-space:nowrap}th{background:#edf3ed;color:#315d49;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}tr:last-child td{border-bottom:0}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.table-caption{color:var(--muted);font-size:.8rem;margin:10px 0 0}.table-groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}.table-group h3{font-size:1rem;margin:0 0 12px}.table-chips{display:flex;flex-wrap:wrap;gap:8px}.table-chip{background:#f0f4ef;border:1px solid #dbe5dc;border-radius:9px;padding:8px 10px;font-size:.81rem;font-weight:650;color:#315744}.diagram-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{display:flex;flex-direction:column;min-height:190px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:var(--shadow)}.resource .resource-type{font-size:.72rem;color:var(--gold);font-weight:850;letter-spacing:.1em}.resource h3{margin:10px 0 7px;font-size:1.04rem}.resource p{color:var(--muted);font-size:.87rem;margin:0 0 18px}.resource a{margin-top:auto;font-size:.86rem;font-weight:750}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px}.step b{display:block;color:var(--gold);font-size:.75rem;letter-spacing:.1em;margin-bottom:7px}.step strong{display:block;font-size:.96rem}.step span{display:block;color:var(--muted);font-size:.82rem;margin-top:5px}.script-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.script{display:flex;align-items:center;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 15px}.script-no{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:var(--soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:.8rem}.script div{min-width:0;flex:1}.script strong{display:block;font-size:.87rem}.script span{display:block;color:var(--muted);font-size:.76rem}.script a{font-size:.8rem;font-weight:750;white-space:nowrap}.query-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.query-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.filter-btn{border:1px solid var(--line);background:var(--white);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:700;cursor:pointer}.filter-btn:hover,.filter-btn.active{background:var(--green);border-color:var(--green);color:#fff}.diagram-preview{margin:4px 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.diagram-preview summary{cursor:pointer;padding:10px 12px;background:#f0f4ef;color:var(--green);font-size:.82rem;font-weight:750}.diagram-preview iframe{display:block;width:100%;height:380px;border:0;background:#fff}.diagram-previews .resource{min-height:0}.diagram-previews .resource a{margin-top:10px}.diagram-previews .resource p{min-height:48px}.query-search{flex:1;min-width:230px;border:1px solid var(--line);border-radius:10px;background:var(--white);padding:11px 13px;color:var(--ink)}.query-count{font-size:.83rem;color:var(--muted)}.query-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.query-card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.query-top{display:flex;justify-content:space-between;align-items:center}.query-number{font-weight:850;color:var(--green);font-size:.78rem}.query-tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#8b754e}.query-card h3{font-size:1rem;line-height:1.35;margin:10px 0 5px}.query-card p{color:var(--muted);font-size:.82rem;margin:0 0 13px}.query-card details{border-top:1px solid #e7ece5;padding-top:10px}.query-card summary{cursor:pointer;color:var(--green2);font-weight:750;font-size:.82rem}.code-toolbar{display:flex;justify-content:space-between;align-items:center;margin:10px 0 7px;color:#aab8c7;font-size:.73rem}.copy-btn{border:1px solid #43536a;background:#1a2a3d;color:#e5efe9;border-radius:7px;padding:5px 9px;font-size:.73rem;cursor:pointer}.copy-btn:hover{background:#29435a}pre{overflow:auto;background:var(--code);color:#e4edf5;border-radius:10px;padding:15px;font-size:.76rem;line-height:1.65;max-height:420px;tab-size:4}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.object{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:19px}.object b{display:block;color:var(--green);font-size:1.45rem}.object strong{font-size:.95rem}.object p{color:var(--muted);font-size:.81rem;margin:5px 0 0}.status-list{display:grid;gap:10px}.status-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid #e9eee7}.status-row:last-child{border-bottom:0}.status-dot{width:9px;height:9px;border-radius:50%;background:#c49a5a;margin-top:8px;flex:0 0 9px}.status-dot.done{background:#39845f}.status-row strong{display:block;font-size:.9rem}.status-row span{display:block;color:var(--muted);font-size:.81rem}.footer{background:var(--navy);color:#c3d0c8;padding:30px 0}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.83rem}.footer a{color:var(--mint)}.backtop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;box-shadow:0 6px 20px #0002;font-weight:800;z-index:10}.empty{display:none;color:var(--muted);font-size:.9rem;padding:15px}.small{font-size:.8rem;color:var(--muted)}
 @media(max-width:850px){.navlinks{gap:12px}.navlinks a{font-size:.78rem}.diagram-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}}
-@media(max-width:620px){.wrap{width:min(100% - 28px,1120px)}.nav{padding:12px 0;align-items:flex-start}.navlinks{display:none}.hero{padding:65px 0 58px}.section{padding:58px 0}.section-head{display:block}.section-intro{margin-top:12px}.table-groups,.diagram-grid,.script-list,.query-grid,.objects{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stat{padding:15px}.stat strong{font-size:1.55rem}.panel{padding:20px}.footer-inner{display:block}.footer-inner span{display:block;margin:5px 0}}
+@media(max-width:620px){.diagram-preview iframe{height:300px}.wrap{width:min(100% - 28px,1120px)}.nav{padding:12px 0;align-items:flex-start}.navlinks{display:none}.hero{padding:65px 0 58px}.section{padding:58px 0}.section-head{display:block}.section-intro{margin-top:12px}.table-groups,.diagram-grid,.script-list,.query-grid,.objects{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stat{padding:15px}.stat strong{font-size:1.55rem}.panel{padding:20px}.footer-inner{display:block}.footer-inner span{display:block;margin:5px 0}}
 </style>
 </head>
 <body>
@@ -55,9 +55,9 @@
 </div></div>
 </div>
 <div class="callout"><strong>Regla de especialización ISA:</strong> el modelo conceptual define PRODUCTOS como una especialización total y disjunta en ROPA, CALZADO y COMPLEMENTOS. Las claves foráneas por sí solas no garantizan la participación total ni la exclusividad; la documentación identifica esta necesidad de validación adicional.</div>
-<div class="diagram-grid" style="margin-top:22px">
-<article class="resource"><span class="resource-type">MODELO CONCEPTUAL · PDF</span><h3>Diagrama Entidad–Relación</h3><p>Representación conceptual de las entidades, relaciones y cardinalidades del sistema.</p><a href="er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf" target="_blank" rel="noopener">Abrir diagrama E/R ↗</a></article>
-<article class="resource"><span class="resource-type">MODELO LÓGICO · PDF</span><h3>Modelo relacional</h3><p>Esquema de las 15 tablas, claves y relaciones del diseño lógico.</p><a href="relational-model/Modelo-Relacional-15-Tablas.pdf" target="_blank" rel="noopener">Abrir modelo relacional ↗</a></article>
+<div class="diagram-grid diagram-previews" style="margin-top:22px">
+<article class="resource"><span class="resource-type">MODELO CONCEPTUAL · PDF</span><h3>Diagrama Entidad–Relación</h3><p>Representación conceptual de las entidades, relaciones y cardinalidades del sistema.</p><details class="diagram-preview"><summary>Previsualizar diagrama</summary><iframe src="er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf#view=FitH" title="Vista previa del diagrama Entidad–Relación" loading="lazy"></iframe></details><a href="er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf" target="_blank" rel="noopener">Abrir PDF completo ↗</a></article>
+<article class="resource"><span class="resource-type">MODELO LÓGICO · PDF</span><h3>Modelo relacional · 15 tablas</h3><p>Esquema lógico con las tablas, claves y relaciones del diseño implementado.</p><details class="diagram-preview"><summary>Previsualizar modelo</summary><iframe src="relational-model/Modelo-Relacional-15-Tablas.pdf#view=FitH" title="Vista previa del modelo relacional de 15 tablas" loading="lazy"></iframe></details><a href="relational-model/Modelo-Relacional-15-Tablas.pdf" target="_blank" rel="noopener">Abrir PDF completo ↗</a></article>
 <article class="resource"><span class="resource-type">ESPECIFICACIÓN · MD</span><h3>Diccionario de tablas</h3><p>Detalle de atributos, claves, restricciones y reglas de integridad.</p><a href="relational-model/Modelo-Relacional-Tienda-Moda.md">Consultar especificación ↗</a></article>
 </div>
 </div></section>
@@ -92,10 +92,13 @@
 
 <section class="section alt" id="consultas"><div class="wrap">
 <div class="section-head"><div><div class="kicker">06 · Consultas analíticas</div><h2>17 consultas SQL explicadas</h2></div><p class="section-intro">Cada consulta muestra su objetivo y el código SQL original del script 06. Los resultados deben generarse ejecutando las consultas en MySQL; esta página no inventa resultados.</p></div>
-<div class="query-tools"><input id="querySearch" class="query-search" type="search" placeholder="Buscar por tema o técnica SQL…" aria-label="Buscar consultas SQL"><span class="query-count" id="queryCount">17 consultas</span></div>
-<div class="query-grid" id="queryGrid"><article class="query-card" data-search="01 basic select, filtering and sorting list active products with a base price above 50 euros. concepts: select, where, order by, limit. =====================================================">
-    <div class="query-top"><span class="query-number">01</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Basic SELECT, filtering and sorting</h3><p>List active products with a base price above 50 euros. Concepts: SELECT, WHERE, ORDER BY, LIMIT. =====================================================</p>
+<div class="query-tools"><input id="querySearch" class="query-search" type="search" placeholder="Buscar por tema, tabla o técnica SQL…" aria-label="Buscar consultas SQL"><span class="query-count" id="queryCount">17 de 17 consultas</span></div>
+<div class="query-filters" role="group" aria-label="Filtrar consultas por técnica">
+<button class="filter-btn active" type="button" data-filter="all">Todas</button><button class="filter-btn" type="button" data-filter="select">SELECT</button><button class="filter-btn" type="button" data-filter="joins">JOIN</button><button class="filter-btn" type="button" data-filter="aggregation">Agregación</button><button class="filter-btn" type="button" data-filter="subqueries">Subconsultas y CTE</button><button class="filter-btn" type="button" data-filter="windows">Funciones de ventana</button><button class="filter-btn" type="button" data-filter="functions">Funciones y fechas</button>
+</div>
+<div class="query-grid" id="queryGrid"><article class="query-card" data-category="select" data-search="01 select where order by limit productos activos precio">
+    <div class="query-top"><span class="query-number">01</span><span class="query-tag">SELECT</span></div>
+    <h3>Selección, filtros y ordenación de productos</h3><p>Selecciona productos activos cuyo precio base supera 50 €. Aplica WHERE, ORDER BY y LIMIT para filtrar y ordenar los resultados.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     pk_producto,
     nombre_producto,
@@ -108,9 +111,9 @@ WHERE estado_producto = 'Activo'
 ORDER BY precio_base DESC
 LIMIT 20;</code></pre></details>
   </article>
-<article class="query-card" data-search="02 inner join across product hierarchy show products with their subcategory and category. =====================================================">
-    <div class="query-top"><span class="query-number">02</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>INNER JOIN across product hierarchy</h3><p>Show products with their subcategory and category. =====================================================</p>
+<article class="query-card" data-category="joins" data-search="02 inner join productos categorias subcategorias">
+    <div class="query-top"><span class="query-number">02</span><span class="query-tag">JOIN</span></div>
+    <h3>Relación de productos, subcategorías y categorías</h3><p>Combina PRODUCTOS, SUBCATEGORIAS y CATEGORIAS mediante INNER JOIN para mostrar la clasificación completa de cada producto.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     p.pk_producto,
     p.nombre_producto,
@@ -125,9 +128,9 @@ INNER JOIN CATEGORIAS AS c
 ORDER BY c.nombre_categoria, sc.nombre_subcategoria, p.nombre_producto
 LIMIT 50;</code></pre></details>
   </article>
-<article class="query-card" data-search="03 left join and stock analysis identify variants whose stock is at or below minimum. left join also retains variants with no inventory row. =====================================================">
-    <div class="query-top"><span class="query-number">03</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>LEFT JOIN and stock analysis</h3><p>Identify variants whose stock is at or below minimum. LEFT JOIN also retains variants with no inventory row. =====================================================</p>
+<article class="query-card" data-category="joins" data-search="03 left join stock inventario variantes coalesce case">
+    <div class="query-top"><span class="query-number">03</span><span class="query-tag">JOIN · STOCK</span></div>
+    <h3>Detección de variantes con stock bajo o sin inventario</h3><p>Localiza variantes cuyo stock está en el mínimo o por debajo, e identifica también las que no tienen registro de inventario. Utiliza LEFT JOIN, COALESCE y CASE.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     vp.pk_variante,
     vp.sku,
@@ -152,9 +155,9 @@ WHERE i.pk_inventario IS NULL
 ORDER BY stock_actual ASC, p.nombre_producto
 LIMIT 100;</code></pre></details>
   </article>
-<article class="query-card" data-search="04 product audience (many-to-many relationship) show each product and its target audience. concat and group_concat format multiple audience values. =====================================================">
-    <div class="query-top"><span class="query-number">04</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Product audience (many-to-many relationship)</h3><p>Show each product and its target audience. CONCAT and GROUP_CONCAT format multiple audience values. =====================================================</p>
+<article class="query-card" data-category="joins" data-search="04 relacion muchos a muchos group concat publicos objetivo">
+    <div class="query-top"><span class="query-number">04</span><span class="query-tag">JOIN · N:M</span></div>
+    <h3>Públicos objetivo de cada producto (relación N:M)</h3><p>Agrupa los públicos objetivo asociados a cada producto. Muestra cómo se representa una relación muchos-a-muchos mediante PRODUCTO_PUBLICO y GROUP_CONCAT.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     p.pk_producto,
     p.nombre_producto,
@@ -172,9 +175,9 @@ GROUP BY p.pk_producto, p.nombre_producto
 ORDER BY p.pk_producto
 LIMIT 50;</code></pre></details>
   </article>
-<article class="query-card" data-search="05 sales details with customer and store left join to clientes preserves anonymous in-store sales. =====================================================">
-    <div class="query-top"><span class="query-number">05</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Sales details with customer and store</h3><p>LEFT JOIN to CLIENTES preserves anonymous in-store sales. =====================================================</p>
+<article class="query-card" data-category="joins" data-search="05 left join clientes ventas sucursales cliente anonimo">
+    <div class="query-top"><span class="query-number">05</span><span class="query-tag">JOIN</span></div>
+    <h3>Ventas con datos de cliente y sucursal</h3><p>Muestra ventas junto con su sucursal y, cuando existe, el cliente asociado. El LEFT JOIN conserva las ventas presenciales sin cliente identificado.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     v.pk_venta,
     v.fecha_venta,
@@ -194,9 +197,9 @@ INNER JOIN SUCURSALES AS s
 ORDER BY v.fecha_venta DESC
 LIMIT 50;</code></pre></details>
   </article>
-<article class="query-card" data-search="06 sales performance by store aggregate completed sales and calculate average sale value. sum, count, avg and round are aggregate/numeric functions. =====================================================">
-    <div class="query-top"><span class="query-number">06</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Sales performance by store</h3><p>Aggregate completed sales and calculate average sale value. SUM, COUNT, AVG and ROUND are aggregate/numeric functions. =====================================================</p>
+<article class="query-card" data-category="aggregation" data-search="06 count sum avg round ingresos sucursales">
+    <div class="query-top"><span class="query-number">06</span><span class="query-tag">AGREGACIÓN</span></div>
+    <h3>Rendimiento de ventas por sucursal</h3><p>Calcula el número de ventas completadas, los ingresos y el importe medio por sucursal mediante COUNT, SUM, AVG y ROUND.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     s.pk_sucursal,
     s.nombre_sucursal,
@@ -213,9 +216,9 @@ LEFT JOIN PAGOS AS p
 GROUP BY s.pk_sucursal, s.nombre_sucursal, s.ciudad
 ORDER BY ingresos_totales DESC;</code></pre></details>
   </article>
-<article class="query-card" data-search="07 monthly sales analysis group completed payments by year and month. year, month and date_format are date functions. =====================================================">
-    <div class="query-top"><span class="query-number">07</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Monthly sales analysis</h3><p>Group completed payments by year and month. YEAR, MONTH and DATE_FORMAT are date functions. =====================================================</p>
+<article class="query-card" data-category="aggregation" data-search="07 year month date format pagos ingresos mensual">
+    <div class="query-top"><span class="query-number">07</span><span class="query-tag">FECHAS · GROUP BY</span></div>
+    <h3>Evolución mensual de los ingresos</h3><p>Agrupa los pagos realizados por año y mes para analizar el número de operaciones y los ingresos mensuales. Utiliza funciones de fecha.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     YEAR(fecha_pago) AS anio,
     MONTH(fecha_pago) AS numero_mes,
@@ -227,9 +230,9 @@ WHERE estado_pago = 'Pagado'
 GROUP BY YEAR(fecha_pago), MONTH(fecha_pago), DATE_FORMAT(fecha_pago, '%Y-%m')
 ORDER BY anio, numero_mes;</code></pre></details>
   </article>
-<article class="query-card" data-search="08 products priced above the overall average non-correlated scalar subquery. =====================================================">
-    <div class="query-top"><span class="query-number">08</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Products priced above the overall average</h3><p>Non-correlated scalar subquery. =====================================================</p>
+<article class="query-card" data-category="subqueries" data-search="08 subconsulta scalar average precio medio productos">
+    <div class="query-top"><span class="query-number">08</span><span class="query-tag">SUBCONSULTA</span></div>
+    <h3>Productos con precio superior a la media</h3><p>Compara el precio de cada producto con el precio medio global mediante una subconsulta escalar no correlacionada.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     pk_producto,
     nombre_producto,
@@ -241,9 +244,9 @@ WHERE precio_base &gt; (
 )
 ORDER BY precio_base DESC;</code></pre></details>
   </article>
-<article class="query-card" data-search="09 customers with above-average spending cte calculates spending per customer; outer query compares it with the average spending across customers with purchases. =====================================================">
-    <div class="query-top"><span class="query-number">09</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Customers with above-average spending</h3><p>CTE calculates spending per customer; outer query compares it with the average spending across customers with purchases. =====================================================</p>
+<article class="query-card" data-category="subqueries" data-search="09 cte subconsulta gasto clientes promedio">
+    <div class="query-top"><span class="query-number">09</span><span class="query-tag">CTE · SUBCONSULTA</span></div>
+    <h3>Clientes cuyo gasto supera la media</h3><p>Utiliza una CTE para calcular el gasto de cada cliente y una subconsulta para seleccionar a quienes superan el gasto medio.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>WITH gasto_clientes AS (
     SELECT
         c.pk_cliente,
@@ -270,9 +273,9 @@ WHERE gasto_total &gt; (
 ORDER BY gasto_total DESC
 LIMIT 50;</code></pre></details>
   </article>
-<article class="query-card" data-search="10 best-selling products calculate units sold and revenue by product. =====================================================">
-    <div class="query-top"><span class="query-number">10</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Best-selling products</h3><p>Calculate units sold and revenue by product. =====================================================</p>
+<article class="query-card" data-category="aggregation" data-search="10 sum cantidad precio iva productos vendidos">
+    <div class="query-top"><span class="query-number">10</span><span class="query-tag">AGREGACIÓN</span></div>
+    <h3>Productos más vendidos por unidades e ingresos</h3><p>Calcula las unidades vendidas y los ingresos generados por producto, considerando únicamente ventas completadas y el IVA histórico de cada línea.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     p.pk_producto,
     p.nombre_producto,
@@ -294,9 +297,9 @@ GROUP BY p.pk_producto, p.nombre_producto
 ORDER BY unidades_vendidas DESC, ingresos_generados DESC
 LIMIT 20;</code></pre></details>
   </article>
-<article class="query-card" data-search="11 rank stores by revenue (window function) rank assigns a position without collapsing store rows. =====================================================">
-    <div class="query-top"><span class="query-number">11</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Rank stores by revenue (Window Function)</h3><p>RANK assigns a position without collapsing store rows. =====================================================</p>
+<article class="query-card" data-category="windows" data-search="11 rank window ranking ingresos tiendas sucursales">
+    <div class="query-top"><span class="query-number">11</span><span class="query-tag">WINDOW · RANK</span></div>
+    <h3>Clasificación de sucursales por ingresos</h3><p>Calcula los ingresos por sucursal y aplica RANK() para asignar posiciones sin perder el detalle de cada sucursal.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>WITH ingresos_sucursal AS (
     SELECT
         s.pk_sucursal,
@@ -320,9 +323,9 @@ SELECT
 FROM ingresos_sucursal
 ORDER BY ranking_ingresos, nombre_sucursal;</code></pre></details>
   </article>
-<article class="query-card" data-search="12 running total of monthly revenue (window function) first aggregate by month, then calculate cumulative revenue. =====================================================">
-    <div class="query-top"><span class="query-number">12</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Running total of monthly revenue (Window Function)</h3><p>First aggregate by month, then calculate cumulative revenue. =====================================================</p>
+<article class="query-card" data-category="windows" data-search="12 window sum acumulado ingresos mensual cte">
+    <div class="query-top"><span class="query-number">12</span><span class="query-tag">WINDOW · SUM</span></div>
+    <h3>Ingresos mensuales y acumulados</h3><p>Agrega los ingresos por mes y utiliza una función de ventana para calcular el total acumulado a lo largo del tiempo.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>WITH ingresos_mensuales AS (
     SELECT
         DATE_FORMAT(fecha_pago, '%Y-%m') AS periodo,
@@ -344,9 +347,9 @@ SELECT
 FROM ingresos_mensuales
 ORDER BY periodo;</code></pre></details>
   </article>
-<article class="query-card" data-search="13 latest sale for each customer (window function) row_number selects the most recent sale per customer. =====================================================">
-    <div class="query-top"><span class="query-number">13</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Latest sale for each customer (Window Function)</h3><p>ROW_NUMBER selects the most recent sale per customer. =====================================================</p>
+<article class="query-card" data-category="windows" data-search="13 row number ultima venta cliente window">
+    <div class="query-top"><span class="query-number">13</span><span class="query-tag">WINDOW · ROW_NUMBER</span></div>
+    <h3>Última venta registrada de cada cliente</h3><p>Aplica ROW_NUMBER() por cliente para recuperar su venta más reciente, ordenando por fecha y, en caso de empate, por identificador.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>WITH ventas_ordenadas AS (
     SELECT
         v.pk_venta,
@@ -375,9 +378,9 @@ WHERE vo.numero_fila = 1
 ORDER BY vo.fecha_venta DESC
 LIMIT 50;</code></pre></details>
   </article>
-<article class="query-card" data-search="14 payment status and elapsed days datediff calculates days between sale and payment. =====================================================">
-    <div class="query-top"><span class="query-number">14</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Payment status and elapsed days</h3><p>DATEDIFF calculates days between sale and payment. =====================================================</p>
+<article class="query-card" data-category="functions" data-search="14 datediff fechas venta pago dias">
+    <div class="query-top"><span class="query-number">14</span><span class="query-tag">FECHAS · DATEDIFF</span></div>
+    <h3>Días transcurridos entre venta y pago</h3><p>Calcula los días entre la fecha de venta y la fecha de pago con DATEDIFF(), junto con el método, estado e importe del pago.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     v.pk_venta,
     v.fecha_venta,
@@ -392,9 +395,9 @@ INNER JOIN PAGOS AS pg
 ORDER BY dias_hasta_pago DESC, v.pk_venta
 LIMIT 50;</code></pre></details>
   </article>
-<article class="query-card" data-search="15 product variant price display coalesce selects the variant price when present; otherwise it uses the product base price. upper formats the sku for display. =====================================================">
-    <div class="query-top"><span class="query-number">15</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Product variant price display</h3><p>COALESCE selects the variant price when present; otherwise it uses the product base price. UPPER formats the SKU for display. =====================================================</p>
+<article class="query-card" data-category="functions" data-search="15 coalesce upper precio variante sku funciones">
+    <div class="query-top"><span class="query-number">15</span><span class="query-tag">FUNCIONES</span></div>
+    <h3>Precio efectivo de cada variante de producto</h3><p>Muestra el precio efectivo de cada variante: utiliza su precio específico cuando existe y, en caso contrario, el precio base del producto.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     p.pk_producto,
     p.nombre_producto,
@@ -410,9 +413,9 @@ INNER JOIN VARIANTES_PRODUCTO AS vp
 ORDER BY p.pk_producto, vp.pk_variante
 LIMIT 50;</code></pre></details>
   </article>
-<article class="query-card" data-search="16 inventory value by store estimate stock value using available quantity and the effective product-variant price. =====================================================">
-    <div class="query-top"><span class="query-number">16</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Inventory value by store</h3><p>Estimate stock value using available quantity and the effective product-variant price. =====================================================</p>
+<article class="query-card" data-category="aggregation" data-search="16 sum inventario valor stock sucursal">
+    <div class="query-top"><span class="query-number">16</span><span class="query-tag">AGREGACIÓN</span></div>
+    <h3>Valor estimado del inventario por sucursal</h3><p>Estima el valor del inventario de cada sucursal multiplicando las unidades disponibles por el precio efectivo de cada variante.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     s.pk_sucursal,
     s.nombre_sucursal,
@@ -436,9 +439,9 @@ INNER JOIN PRODUCTOS AS p
 GROUP BY s.pk_sucursal, s.nombre_sucursal, s.ciudad
 ORDER BY valor_estimado_inventario DESC;</code></pre></details>
   </article>
-<article class="query-card" data-search="17 stores with a high number of completed sales group by aggregates sales per store; having filters groups after aggregation. =====================================================">
-    <div class="query-top"><span class="query-number">17</span><span class="query-tag">Consulta SQL</span></div>
-    <h3>Stores with a high number of completed sales</h3><p>GROUP BY aggregates sales per store; HAVING filters groups after aggregation. =====================================================</p>
+<article class="query-card" data-category="aggregation" data-search="17 group by having count ventas completadas sucursal">
+    <div class="query-top"><span class="query-number">17</span><span class="query-tag">GROUP BY · HAVING</span></div>
+    <h3>Sucursales con más de 100 ventas completadas</h3><p>Agrupa las ventas completadas por sucursal y utiliza HAVING para mostrar únicamente aquellas con más de 100 ventas.</p>
     <details><summary>Ver código SQL</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copiar código</button></div><pre><code>SELECT
     s.pk_sucursal,
     s.nombre_sucursal,
@@ -499,12 +502,24 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 <footer class="footer"><div class="wrap footer-inner"><span>Proyecto final · Programació amb SQL i bases de dades relacionals (IFCD47) · CIFO La Violeta</span><span>MySQL 8.4.13 · <a href="../">Volver al portafolio SQL ↗</a></span></div></footer>
 <a class="backtop" href="#inicio" aria-label="Volver arriba">↑</a>
 <script>
-document.getElementById("querySearch").addEventListener("input",function(){
- const q=this.value.trim().toLowerCase();let shown=0;
- document.querySelectorAll(".query-card").forEach(card=>{const ok=card.dataset.search.includes(q);card.style.display=ok?"":"none";if(ok)shown++;});
+let activeFilter="all";
+function filterQueries(){
+ const q=document.getElementById("querySearch").value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll(".query-card").forEach(card=>{
+  const matchesText=card.dataset.search.includes(q);
+  const matchesCategory=activeFilter==="all"||card.dataset.category===activeFilter;
+  const visible=matchesText&&matchesCategory;
+  card.style.display=visible?"":"none";if(visible)shown++;
+ });
  document.getElementById("queryCount").textContent=shown+" de 17 consultas";
  document.getElementById("emptyQueries").style.display=shown?"none":"block";
-});
+}
+document.getElementById("querySearch").addEventListener("input",filterQueries);
+document.querySelectorAll(".filter-btn").forEach(button=>button.addEventListener("click",()=>{
+ activeFilter=button.dataset.filter;
+ document.querySelectorAll(".filter-btn").forEach(item=>item.classList.toggle("active",item===button));
+ filterQueries();
+}));
 document.querySelectorAll(".copy-btn").forEach(button=>button.addEventListener("click",async()=>{
  const code=button.closest("details").querySelector("code").textContent;
  try{await navigator.clipboard.writeText(code);button.textContent="¡Copiado!";}
