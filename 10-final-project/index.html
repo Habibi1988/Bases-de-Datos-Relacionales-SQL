@@ -460,7 +460,7 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 <section class="section" id="objetos"><div class="wrap">
 <div class="section-head"><div><div class="kicker">07 · Programación de bases de datos</div><h2>Automatización, reglas y seguridad</h2></div><p class="section-intro">Los objetos programables trasladan parte de las reglas de negocio al propio motor de base de datos.</p></div>
 <div class="objects">
-<article class="object"><b>3</b><strong>Vistas</strong><p>INFO_TABLAS, REGISTROS_TABLAS y ESTRUCTURA_BBDD para consultar metadatos y recuentos.</p></article>
+<article class="object"><b>3</b><strong>Vistas</strong><p>INFO_TABLAS documenta columnas y metadatos exigidos; REGISTROS_TABLAS cuenta las 15 tablas mediante UNION ALL; ESTRUCTURA_BBDD inventaría tablas, triggers y rutinas.</p></article>
 <article class="object"><b>2</b><strong>Funciones UDF</strong><p>fn_calcular_precio_con_iva y fn_clasificar_stock.</p></article>
 <article class="object"><b>5</b><strong>Triggers</strong><p>Validación de operaciones sobre detalles de venta y pagos.</p></article>
 <article class="object"><b>1</b><strong>Procedimiento transaccional</strong><p>sp_mantenimiento_ventas_pendientes para cancelar ventas pendientes y no pagadas según su antigüedad.</p></article>
@@ -478,7 +478,7 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 <div class="grid-2">
 <div class="panel"><h3>Implementado y verificado</h3><div class="status-list">
 <div class="status-row"><span class="status-dot done"></span><div><strong>Esquema y datos de prueba</strong><span>15 tablas, restricciones CHECK y volúmenes de datos ejecutados y comprobados.</span></div></div>
-<div class="status-row"><span class="status-dot done"></span><div><strong>Consultas, vistas y funciones</strong><span>Consultas y vistas ejecutadas; ambas UDF probadas con valores normales, límites y NULL.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Consultas y funciones</strong><span>Las 17 consultas están ejecutadas y las dos UDF están probadas con valores normales, límites y NULL.</span></div></div><div class="status-row"><span class="status-dot"></span><div><strong>Revalidación de INFO_TABLAS</strong><span>La vista se ha ajustado para incluir los seis campos solicitados en el requisito oficial; falta volver a ejecutar el script 07 y comprobar el resultado.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Cinco triggers</strong><span>Pruebas funcionales de las reglas de detalle y pago completadas.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Evento y configuración</strong><span>Creación y configuración verificadas; el estado actual debe confirmarse en MySQL.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Roles y usuarios</strong><span>Creación y asignaciones de roles verificadas.</span></div></div>
