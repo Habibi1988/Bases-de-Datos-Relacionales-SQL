@@ -17,7 +17,7 @@
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="../">HABIBI<span> / SQL</span></a>
 <nav class="navlinks" aria-label="Navegación principal">
-<a href="#proyecto">Proyecto</a><a href="#modelo">Modelo</a><a href="#datos">Datos</a><a href="#sql">SQL</a><a href="#consultas">Consultas</a><a href="#objetos">Programación</a><a class="nav-cta" href="README.md">Documentación ↗</a>
+<a href="#proyecto">Proyecto</a><a href="#modelo">Modelo</a><a href="#datos">Datos</a><a href="#sql">SQL</a><a href="#consultas">Consultas</a><a href="#objetos">Programación</a><a href="#cobertura">Curso</a><a href="#validacion">Validación</a><a class="nav-cta" href="README.md">Documentación ↗</a>
 </nav>
 </div></header>
 <main>
@@ -34,7 +34,7 @@
 <div class="stat"><strong>15</strong><span>Tablas relacionales</span></div>
 <div class="stat"><strong>10.000</strong><span>Ventas de prueba</span></div>
 <div class="stat"><strong>25.000</strong><span>Líneas de venta</span></div>
-<div class="stat"><strong>12</strong><span>Scripts SQL</span></div>
+<div class="stat"><strong>14</strong><span>Scripts SQL</span></div>
 </div></div>
 
 <section class="section" id="proyecto"><div class="wrap">
@@ -84,15 +84,17 @@
 </div></section>
 
 <section class="section" id="sql"><div class="wrap">
-<div class="section-head"><div><div class="kicker">05 · Implementación</div><h2>Los 12 scripts SQL</h2></div><p class="section-intro">Los scripts están numerados según sus dependencias. En una instalación nueva, la guía del proyecto indica ejecutarlos del 01 al 12.</p></div>
+<div class="section-head"><div><div class="kicker">05 · Implementación</div><h2>Los 14 scripts SQL</h2></div><p class="section-intro">Los scripts están numerados según sus dependencias. En una instalación nueva, la guía del proyecto indica ejecutar del 01 al 12; los scripts 13 y 14 amplían las consultas y la validación.</p></div>
 <div class="script-list">
 <div class="script"><span class="script-no">01</span><div><strong>Creación de la base de datos</strong><span>CREATE DATABASE y selección del esquema</span></div><a href="sql/01-create-database.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">02</span><div><strong>Creación de las 15 tablas</strong><span>Estructura, claves primarias y foráneas</span></div><a href="sql/02-create-tables.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">03</span><div><strong>Restricciones CHECK</strong><span>Diez restricciones de integridad</span></div><a href="sql/03-add-constraints.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">04</span><div><strong>Datos de referencia</strong><span>Categorías, subcategorías y públicos</span></div><a href="sql/04-insert-reference-data.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">05</span><div><strong>Datos de prueba</strong><span>Generación y carga de registros</span></div><a href="sql/05-insert-sample-data.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">06</span><div><strong>Consultas SQL</strong><span>17 consultas de selección y análisis</span></div><a href="sql/06-queries.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">07</span><div><strong>Vistas</strong><span>Tres vistas de metadatos</span></div><a href="sql/07-views.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">08</span><div><strong>Funciones UDF</strong><span>Dos funciones definidas por el usuario</span></div><a href="sql/08-functions.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">09</span><div><strong>Triggers</strong><span>Cinco triggers de validación</span></div><a href="sql/09-triggers.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">10</span><div><strong>Procedimiento almacenado</strong><span>Mantenimiento transaccional de ventas</span></div><a href="sql/10-procedures.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">11</span><div><strong>Evento programado</strong><span>Mantenimiento diario automatizado</span></div><a href="sql/11-events.sql" download>Descargar ↧</a></div><div class="script"><span class="script-no">12</span><div><strong>Usuarios y roles</strong><span>Dos roles, dos usuarios y privilegios</span></div><a href="sql/12-users-and-roles.sql" download>Descargar ↧</a></div>
+<div class="script"><span class="script-no">13</span><div><strong>Consultas avanzadas</strong><span>12 consultas adicionales · INTERSECT, EXCEPT, LAG, LEAD, ROWS/RANGE</span></div><a href="sql/13-advanced-queries.sql" download>Descargar ↧</a></div>
+<div class="script"><span class="script-no">14</span><div><strong>Diagnóstico y validación</strong><span>Comprobaciones de solo lectura e integridad</span></div><a href="sql/14-diagnostics-and-validation.sql" download>Descargar ↧</a></div>
 </div><p class="small" style="margin-top:14px">Antes de volver a ejecutar scripts sobre una base de datos con información, revisa las instrucciones y sus posibles efectos. Las contraseñas generadas para los usuarios no deben publicarse ni guardarse en el repositorio.</p>
 </div></section>
 
 <section class="section alt" id="consultas"><div class="wrap">
-<div class="section-head"><div><div class="kicker">06 · Consultas analíticas</div><h2>17 consultas SQL explicadas</h2></div><p class="section-intro">Cada consulta muestra su objetivo y el código SQL original del script 06. Los resultados deben generarse ejecutando las consultas en MySQL; esta página no inventa resultados.</p></div>
-<div class="query-tools"><input id="querySearch" class="query-search" type="search" placeholder="Buscar por tema, tabla o técnica SQL…" aria-label="Buscar consultas SQL"><span class="query-count" id="queryCount">17 de 17 consultas</span></div>
+<div class="section-head"><div><div class="kicker">06 · Consultas analíticas</div><h2>17 consultas principales explicadas</h2></div><p class="section-intro">Cada consulta muestra su objetivo y el código SQL original del script 06. Los resultados deben generarse ejecutando las consultas en MySQL; esta página no inventa resultados.</p></div>
+<div class="query-tools"><input id="querySearch" class="query-search" type="search" placeholder="Buscar por tema, tabla o técnica SQL…" aria-label="Buscar consultas SQL"><span class="query-count" id="queryCount">17 de 17 consultas principales</span></div>
 <div class="query-filters" role="group" aria-label="Filtrar consultas por técnica">
 <button class="filter-btn active" type="button" data-filter="all">Todas</button><button class="filter-btn" type="button" data-filter="select">SELECT</button><button class="filter-btn" type="button" data-filter="joins">JOIN</button><button class="filter-btn" type="button" data-filter="aggregation">Agregación</button><button class="filter-btn" type="button" data-filter="subqueries">Subconsultas y CTE</button><button class="filter-btn" type="button" data-filter="windows">Funciones de ventana</button><button class="filter-btn" type="button" data-filter="functions">Funciones y fechas</button>
 </div>
@@ -473,12 +475,34 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 </div>
 </div></section>
 
+
+<section class="section alt" id="cobertura"><div class="wrap">
+<div class="section-head"><div><div class="kicker">08 · Trazabilidad formativa</div><h2>Conexión con los 20 ejercicios IFCD47</h2></div><p class="section-intro">El proyecto adapta los conceptos de modelado, SQL, consultas, programación y administración al dominio de una tienda de moda, sin mezclar entidades de ejercicios con dominios diferentes.</p></div>
+<div class="grid-2">
+<article class="panel"><h3>Modelado y diseño · Ejercicios 1–5</h3><p>Entidades y relaciones, cardinalidades, tablas asociativas, entidades dependientes, claves compuestas y especialización ISA. El modelo incorpora PRODUCTOS con ROPA, CALZADO y COMPLEMENTOS; PRODUCTO_PUBLICO e INVENTARIO resuelven relaciones asociativas.</p><div class="tag-row"><span class="tag">E/R</span><span class="tag">Modelo relacional</span><span class="tag">ISA</span><span class="tag">N:M</span></div></article>
+<article class="panel"><h3>SQL y análisis · Ejercicios 6–14</h3><p>DDL, restricciones, triggers, inserciones, SELECT, JOIN, GROUP BY, HAVING, vistas, variables de sesión, CTAS, UNION, INTERSECT, EXCEPT, subconsultas, CTE y funciones de ventana.</p><div class="tag-row"><span class="tag">JOIN</span><span class="tag">CTE</span><span class="tag">Window functions</span><span class="tag">Set operations</span></div></article>
+<article class="panel"><h3>Programación SQL · Ejercicios 15–18</h3><p>UDF, procedimientos con parámetros, IF, transacciones, handlers, COMMIT, ROLLBACK y tablas temporales. No se añade un cursor artificial: las operaciones del proyecto se resuelven de forma relacional y basada en conjuntos.</p><div class="tag-row"><span class="tag">UDF</span><span class="tag">Procedures</span><span class="tag">Transactions</span></div></article>
+<article class="panel"><h3>Administración · Ejercicios 19–20</h3><p>Roles, usuarios, privilegios y principio de mínimo privilegio; programación de tareas mediante Event Scheduler y eventos recurrentes.</p><div class="tag-row"><span class="tag">Roles</span><span class="tag">GRANT</span><span class="tag">Events</span></div></article>
+</div>
+<p class="small" style="margin-top:16px">La matriz completa identifica qué conceptos se aplican directamente, cuáles se adaptan y cuáles no pertenecen al dominio funcional del proyecto.</p>
+<a href="documentation/Matriz-Trazabilidad-IFCD47.md">Consultar la matriz completa de trazabilidad ↗</a>
+</div></section>
+<section class="section" id="validacion"><div class="wrap">
+<div class="section-head"><div><div class="kicker">09 · Calidad y verificación</div><h2>Validación reproducible y transparente</h2></div><p class="section-intro">Se separa la existencia de objetos SQL de su verificación funcional. Las pruebas pendientes se mantienen identificadas y no se presentan como superadas.</p></div>
+<div class="grid-2">
+<article class="panel"><h3>Diagnóstico automatizado de solo lectura</h3><p>El script 14 revisa las 15 tablas, los mínimos de registros, la especialización ISA, productos sin variantes, ventas sin líneas, coherencia de pagos, metadatos, restricciones y objetos programables. No modifica datos.</p><a href="sql/14-diagnostics-and-validation.sql">Abrir script de diagnóstico ↗</a></article>
+<article class="panel"><h3>Plan de pruebas funcionales</h3><p>Incluye casos de prueba para UDF, triggers, procedimiento transaccional, evento programado y permisos de ambos usuarios. Las pruebas que requieren modificar datos deben realizarse en un entorno controlado.</p><a href="documentation/Plan-Pruebas-y-Validacion.md">Consultar plan de pruebas ↗</a></article>
+<article class="panel"><h3>Instalación y ejecución</h3><p>Orden de ejecución, dependencias, advertencias sobre contraseñas aleatorias, Event Scheduler y operaciones de mantenimiento que pueden modificar datos.</p><a href="documentation/Guia-Instalacion-y-Ejecucion.md">Abrir guía de instalación ↗</a></article>
+<article class="panel"><h3>Decisiones y límites del modelo</h3><p>Se documentan las reglas que una FK no puede garantizar por sí sola, como la participación total en la especialización ISA y la existencia obligatoria de variantes o líneas de venta.</p><a href="README.md">Leer memoria técnica ↗</a></article>
+</div>
+</div></section>
+
 <section class="section alt" id="estado"><div class="wrap">
-<div class="section-head"><div><div class="kicker">08 · Transparencia del proyecto</div><h2>Estado y validaciones</h2></div><p class="section-intro">El estado se presenta tal como está documentado en el README del proyecto. Las tareas pendientes no se muestran como completadas.</p></div>
+<div class="section-head"><div><div class="kicker">10 · Transparencia del proyecto</div><h2>Estado y validaciones</h2></div><p class="section-intro">El estado se presenta tal como está documentado en el README del proyecto. Las tareas pendientes no se muestran como completadas.</p></div>
 <div class="grid-2">
 <div class="panel"><h3>Implementado y verificado</h3><div class="status-list">
 <div class="status-row"><span class="status-dot done"></span><div><strong>Esquema y datos de prueba</strong><span>15 tablas, restricciones CHECK y volúmenes de datos ejecutados y comprobados.</span></div></div>
-<div class="status-row"><span class="status-dot done"></span><div><strong>Consultas y funciones</strong><span>Las 17 consultas están ejecutadas y las dos UDF están probadas con valores normales, límites y NULL.</span></div></div><div class="status-row"><span class="status-dot"></span><div><strong>Revalidación de INFO_TABLAS</strong><span>La vista se ha ajustado para incluir los seis campos solicitados en el requisito oficial; falta volver a ejecutar el script 07 y comprobar el resultado.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Consultas y funciones</strong><span>Las 17 consultas principales están ejecutadas y las dos UDF están probadas con valores normales, límites y NULL.</span></div></div><div class="status-row"><span class="status-dot"></span><div><strong>Revalidación de INFO_TABLAS</strong><span>La vista se ha ajustado para incluir los seis campos solicitados en el requisito oficial; falta volver a ejecutar el script 07 y comprobar el resultado.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Cinco triggers</strong><span>Pruebas funcionales de las reglas de detalle y pago completadas.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Evento y configuración</strong><span>Creación y configuración verificadas; el estado actual debe confirmarse en MySQL.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Roles y usuarios</strong><span>Creación y asignaciones de roles verificadas.</span></div></div>
@@ -491,10 +515,13 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 </div></div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><div><div class="kicker">09 · Recursos</div><h2>Documentación del proyecto</h2></div><p class="section-intro">Memoria, modelos y guías de ejecución disponibles directamente desde el repositorio.</p></div>
+<div class="section-head"><div><div class="kicker">11 · Recursos</div><h2>Documentación del proyecto</h2></div><p class="section-intro">Memoria, modelos y guías de ejecución disponibles directamente desde el repositorio.</p></div>
 <div class="diagram-grid">
 <article class="resource"><span class="resource-type">DOCUMENTACIÓN</span><h3>Memoria del proyecto</h3><p>Alcance, requisitos, reglas de negocio, modelo y estado de implementación.</p><a href="README.md">Leer README del proyecto ↗</a></article>
 <article class="resource"><span class="resource-type">IMPLEMENTACIÓN</span><h3>Guía de scripts SQL</h3><p>Orden de ejecución, requisitos y validaciones documentadas.</p><a href="sql/README.md">Leer guía SQL ↗</a></article>
+<article class="resource"><span class="resource-type">FORMACIÓN</span><h3>Matriz IFCD47</h3><p>Trazabilidad entre los 20 ejercicios del curso y los elementos del proyecto final.</p><a href="documentation/Matriz-Trazabilidad-IFCD47.md">Consultar matriz ↗</a></article>
+<article class="resource"><span class="resource-type">CALIDAD</span><h3>Plan de pruebas</h3><p>Casos funcionales, criterios de aceptación y evidencias pendientes.</p><a href="documentation/Plan-Pruebas-y-Validacion.md">Consultar pruebas ↗</a></article>
+<article class="resource"><span class="resource-type">OPERACIÓN</span><h3>Guía de instalación</h3><p>Dependencias, orden de ejecución, precauciones y verificación.</p><a href="documentation/Guia-Instalacion-y-Ejecucion.md">Consultar guía ↗</a></article>
 <article class="resource"><span class="resource-type">CÓDIGO FUENTE</span><h3>Repositorio completo</h3><p>Acceso a scripts, documentación, diagramas y archivos del proyecto.</p><a href="https://github.com/Habibi1988/Bases-de-Datos-Relacionales-SQL/tree/main/10-final-project">Abrir carpeta del proyecto ↗</a></article>
 </div>
 </div></section>
