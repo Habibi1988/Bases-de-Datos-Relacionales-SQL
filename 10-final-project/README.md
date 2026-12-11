@@ -65,7 +65,7 @@ La vista `REGISTROS_TABLAS` se ejecutó y sus recuentos se verificaron. Los regi
 Las tablas de referencia `CATEGORIAS`, `SUBCATEGORIAS` y `PUBLICOS_OBJETIVO` contienen 3, 9 y 4 registros, respectivamente. Todas las tablas no consideradas de referencia superan el mínimo de 15 registros establecido en los requisitos del proyecto.
 
 ### Objetos de base de datos y seguridad
-- **Vistas:** `INFO_TABLAS`, `REGISTROS_TABLAS` y `ESTRUCTURA_BBDD`.
+- **Vistas:** `INFO_TABLAS`, `REGISTROS_TABLAS` y `ESTRUCTURA_BBDD`. `INFO_TABLAS` incluye los seis campos de metadatos exigidos (`Tabla`, `Campo`, `Tipo`, `Tamano`, `Claves` y `Comentarios del campo`), además de información estructural adicional. `REGISTROS_TABLAS` cuenta las filas reales de las 15 tablas mediante `UNION ALL`.
 - **UDF:** `fn_calcular_precio_con_iva` y `fn_clasificar_stock`.
 - **Triggers:** validación de detalles de venta en INSERT, UPDATE y DELETE; validación de pagos en INSERT y UPDATE.
 - **Reglas de detalle:** se permite añadir, modificar o eliminar líneas mientras la venta está Pendiente; estas operaciones se bloquean cuando está Completada o Cancelada.
@@ -101,7 +101,7 @@ El evento se verificó como ENABLED y la variable global `event_scheduler` como 
 | Modelo relacional (15 tablas) | Diagrama y especificación disponibles; cotejo final pendiente |
 | Análisis 1FN, 2FN y 3FN | Documentado |
 | DDL, restricciones y datos de prueba | Ejecutados en MySQL |
-| Consultas y vistas | Ejecutadas en MySQL |
+| Consultas | Ejecutadas en MySQL |\n| Vistas | Ejecutadas anteriormente; `INFO_TABLAS` se ha ajustado a los campos exactos del requisito y debe volver a ejecutarse y verificarse |
 | Dos UDF y cinco triggers | Ejecutados; pruebas funcionales de los triggers completadas |
 | Procedimiento almacenado | Creado; pendiente de completar la prueba funcional controlada |
 | Evento y event_scheduler | Creación y configuración verificadas |
@@ -177,7 +177,7 @@ The `REGISTROS_TABLAS` view was executed and its counts were verified. The confi
 The reference tables `CATEGORIAS`, `SUBCATEGORIAS` and `PUBLICOS_OBJETIVO` contain 3, 9 and 4 records, respectively. Every non-reference table exceeds the 15-record minimum specified in the project requirements.
 
 ### Database objects and security
-- **Views:** `INFO_TABLAS`, `REGISTROS_TABLAS` and `ESTRUCTURA_BBDD`.
+- **Views:** `INFO_TABLAS`, `REGISTROS_TABLAS` and `ESTRUCTURA_BBDD`. `INFO_TABLAS` includes the six metadata fields required by the brief (`Tabla`, `Campo`, `Tipo`, `Tamano`, `Claves` and `Comentarios del campo`), plus additional structural information. `REGISTROS_TABLAS` counts the actual rows in all 15 tables using `UNION ALL`.
 - **UDFs:** `fn_calcular_precio_con_iva` and `fn_clasificar_stock`.
 - **Triggers:** sale-detail validation on INSERT, UPDATE and DELETE; payment validation on INSERT and UPDATE.
 - **Sale-detail rules:** lines can be added, modified or deleted while a sale is Pendiente; these operations are blocked when the sale is Completada or Cancelada.
@@ -213,7 +213,7 @@ The event was verified as ENABLED and the global `event_scheduler` variable as O
 | Relational model (15 tables) | Diagram and specification available; final cross-check pending |
 | 1NF, 2NF and 3NF analysis | Documented |
 | DDL, constraints and sample data | Executed in MySQL |
-| Queries and views | Executed in MySQL |
+| Queries | Executed in MySQL |\n| Views | Previously executed; `INFO_TABLAS` has been aligned with the exact required fields and must be rerun and verified |
 | Two UDFs and five triggers | Executed; trigger functional tests completed |
 | Stored procedure | Created; controlled functional test still pending |
 | Event and event_scheduler | Creation and configuration verified |
