@@ -79,6 +79,14 @@ The database is named `tienda_moda_omnicanal`, runs on MySQL 8.4.13 and contains
 | [10-procedures.sql](10-procedures.sql) | Transactional maintenance stored procedure |
 | [11-events.sql](11-events.sql) | Scheduled daily maintenance event |
 | [12-users-and-roles.sql](12-users-and-roles.sql) | Creation of roles and users, and privilege assignment |
+| [13-advanced-queries.sql](13-advanced-queries.sql) | 12 advanced queries covering correlated subqueries, EXISTS, NOT EXISTS, IN, INTERSECT, EXCEPT, ANY, ALL and window functions |
+| [14-diagnostics-and-validation.sql](14-diagnostics-and-validation.sql) | Read-only checks for schema structure, data quality, metadata and SQL objects |
+
+### Additional documentation
+
+- [IFCD47 traceability matrix](../documentation/Matriz-Trazabilidad-IFCD47.md)
+- [Test and validation plan](../documentation/Plan-Pruebas-y-Validacion.md)
+- [Installation and execution guide](../documentation/Guia-Instalacion-y-Ejecucion.md)
 
 ### Execution order
 
