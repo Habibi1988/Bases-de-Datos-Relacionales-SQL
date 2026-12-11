@@ -113,7 +113,8 @@ El evento se verificó como ENABLED y la variable global `event_scheduler` como 
 | Modelo relacional (15 tablas) | Diagrama y especificación disponibles; cotejo final pendiente |
 | Análisis 1FN, 2FN y 3FN | Documentado |
 | DDL, restricciones y datos de prueba | Ejecutados en MySQL |
-| Consultas | Ejecutadas en MySQL |\n| Vistas | Ejecutadas anteriormente; `INFO_TABLAS` se ha ajustado a los campos exactos del requisito y debe volver a ejecutarse y verificarse |
+| Consultas | Ejecutadas en MySQL |
+| Vistas | Ejecutadas anteriormente; `INFO_TABLAS` se ha ajustado a los campos exactos del requisito y debe volver a ejecutarse y verificarse |
 | Dos UDF y cinco triggers | Ejecutados; pruebas funcionales de los triggers completadas |
 | Procedimiento almacenado | Creado; pendiente de completar la prueba funcional controlada |
 | Evento y event_scheduler | Creación y configuración verificadas |
