@@ -25,7 +25,7 @@
 <div class="eyebrow">Final project · IFCD47 · CIFO La Violeta</div>
 <h1>Omnichannel Fashion Store Management</h1>
 <p class="lead">Design and implementation of a relational database for managing products, variants, inventory, customers, branches, sales and payments across physical and online channels.</p>
-<div class="hero-meta">MySQL 8.4.13 · Modelo relacional · Integridad de datos · Programación SQL</div>
+<div class="hero-meta">MySQL 8.4.13 · Relational model · Data integrity · SQL programming</div>
 <div class="actions"><a class="btn primary" href="#modelo">Explore the project ↓</a><a class="btn" href="sql/README.md">View SQL scripts ↗</a><a class="btn" href="https://github.com/Habibi1988/Bases-de-Datos-Relacionales-SQL">GitHub repository ↗</a></div>
 <p class="hero-note">Academic project developed as part of the Programming with SQL and Relational Databases course (IFCD47).</p>
 </div></section>
@@ -200,7 +200,7 @@ ORDER BY v.fecha_venta DESC
 LIMIT 50;</code></pre></details>
   </article>
 <article class="query-card" data-category="aggregation" data-search="06 count sum avg round ingresos sucursales">
-    <div class="query-top"><span class="query-number">06</span><span class="query-tag">AGREGACIÓN</span></div>
+    <div class="query-top"><span class="query-number">06</span><span class="query-tag">AGGREGATION</span></div>
     <h3>Sales performance by branch</h3><p>Calculates completed sales, revenue and average amount per branch using COUNT, SUM, AVG and ROUND.</p>
     <details><summary>View SQL code</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copy code</button></div><pre><code>SELECT
     s.pk_sucursal,
@@ -276,7 +276,7 @@ ORDER BY gasto_total DESC
 LIMIT 50;</code></pre></details>
   </article>
 <article class="query-card" data-category="aggregation" data-search="10 sum cantidad precio iva productos vendidos">
-    <div class="query-top"><span class="query-number">10</span><span class="query-tag">AGREGACIÓN</span></div>
+    <div class="query-top"><span class="query-number">10</span><span class="query-tag">AGGREGATION</span></div>
     <h3>Best-selling products by units and revenue</h3><p>Calculates units sold and revenue generated per product, considering only completed sales and the historical VAT rate for each line.</p>
     <details><summary>View SQL code</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copy code</button></div><pre><code>SELECT
     p.pk_producto,
@@ -416,7 +416,7 @@ ORDER BY p.pk_producto, vp.pk_variante
 LIMIT 50;</code></pre></details>
   </article>
 <article class="query-card" data-category="aggregation" data-search="16 sum inventario valor stock sucursal">
-    <div class="query-top"><span class="query-number">16</span><span class="query-tag">AGREGACIÓN</span></div>
+    <div class="query-top"><span class="query-number">16</span><span class="query-tag">AGGREGATION</span></div>
     <h3>Estimated inventory value by branch</h3><p>Estimates each branch's inventory value by multiplying available units by each variant's effective price.</p>
     <details><summary>View SQL code</summary><div class="code-toolbar"><span>MySQL 8.4</span><button class="copy-btn" type="button">Copy code</button></div><pre><code>SELECT
     s.pk_sucursal,
@@ -465,8 +465,8 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 <article class="object"><b>3</b><strong>Views</strong><p>INFO_TABLAS documents the required columns and metadata; REGISTROS_TABLAS counts the 15 tables using UNION ALL; ESTRUCTURA_BBDD inventories tables, triggers and routines.</p></article>
 <article class="object"><b>2</b><strong>UDF functions</strong><p>fn_calcular_precio_con_iva and fn_clasificar_stock.</p></article>
 <article class="object"><b>5</b><strong>Triggers</strong><p>Validation of operations on sales details and payments.</p></article>
-<article class="object"><b>1</b><strong>Procedimiento transaccional</strong><p>sp_mantenimiento_ventas_pendientes para cancelar ventas pendientes y no pagadas según su antigüedad.</p></article>
-<article class="object"><b>1</b><strong>Evento diario</strong><p>ev_mantenimiento_ventas_diario invoca el procedimiento con un umbral de 90 días.</p></article>
+<article class="object"><b>1</b><strong>Procedimiento transaccional</strong><p>sp_mantenimiento_ventas_pendientes to cancel pending and unpaid sales according to their age.</p></article>
+<article class="object"><b>1</b><strong>Evento diario</strong><p>ev_mantenimiento_ventas_diario calls the procedure with a 90-day threshold.</p></article>
 <article class="object"><b>2 + 2</b><strong>Roles and users</strong><p>rol_admin_tienda, rol_usuario_tienda, admin_tienda y usuario_tienda.</p></article>
 </div>
 <div class="grid-2" style="margin-top:20px">
