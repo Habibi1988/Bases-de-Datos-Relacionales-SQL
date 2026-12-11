@@ -24,6 +24,8 @@ La base de datos se llama `tienda_moda_omnicanal`, utiliza MySQL 8.4.13 y contie
 | [10-procedures.sql](10-procedures.sql) | Procedimiento almacenado de mantenimiento con transacción |
 | [11-events.sql](11-events.sql) | Evento programado de mantenimiento diario |
 | [12-users-and-roles.sql](12-users-and-roles.sql) | Creación de roles, usuarios y asignación de permisos |
+| [13-advanced-queries.sql](13-advanced-queries.sql) | 12 consultas avanzadas: subconsultas correlacionadas, EXISTS, NOT EXISTS, IN, INTERSECT, EXCEPT, ANY, ALL y funciones de ventana |
+| [14-diagnostics-and-validation.sql](14-diagnostics-and-validation.sql) | Comprobaciones de solo lectura sobre estructura, datos, metadatos y objetos SQL |
 
 ### Documentación complementaria
 
