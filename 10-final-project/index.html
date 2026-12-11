@@ -538,7 +538,7 @@ function filterQueries(){
   const visible=matchesText&&matchesCategory;
   card.style.display=visible?"":"none";if(visible)shown++;
  });
- document.getElementById("queryCount").textContent=shown+" de 17 consultas";
+ document.getElementById("queryCount").textContent=shown+" de 17 consultas principales";
  document.getElementById("emptyQueries").style.display=shown?"none":"block";
 }
 document.getElementById("querySearch").addEventListener("input",filterQueries);
