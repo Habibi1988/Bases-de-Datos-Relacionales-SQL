@@ -81,11 +81,13 @@ INNER JOIN (
 WHERE ABS(pg.importe - totales.total_venta) > 0.01;
 
 -- 9. Required metadata labels in INFO_TABLAS. Expected count: 6.
-SELECT COUNT(DISTINCT `Campo`) AS campos_requeridos_en_info_tablas
-FROM info_tablas
-WHERE `Campo` IN (
-    'Tabla', 'Campo', 'Tipo', 'Tamano', 'Claves', 'Comentarios del campo'
-);
+SELECT COUNT(DISTINCT COLUMN_NAME) AS campos_requeridos_en_info_tablas
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = DATABASE()
+  AND TABLE_NAME = 'info_tablas'
+  AND COLUMN_NAME IN (
+      'Tabla', 'Campo', 'Tipo', 'Tamano', 'Claves', 'Comentarios del campo'
+  );
 
 -- 10. Inventory of programmable objects.
 SELECT 'TRIGGERS' AS tipo_objeto, COUNT(*) AS total
