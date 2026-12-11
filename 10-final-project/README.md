@@ -27,7 +27,7 @@ Proyecto académico desarrollado con **MySQL 8.4.13** para modelar y gestionar p
 El modelo contiene **15 tablas**: `CATEGORIAS`, `SUBCATEGORIAS`, `PRODUCTOS`, `ROPA`, `CALZADO`, `COMPLEMENTOS`, `VARIANTES_PRODUCTO`, `PUBLICOS_OBJETIVO`, `PRODUCTO_PUBLICO`, `SUCURSALES`, `INVENTARIO`, `CLIENTES`, `VENTAS`, `DETALLE_VENTA` y `PAGOS`.
 
 ### Implementación SQL
-Los **12 scripts SQL** se encuentran en [sql/](sql/):
+Los **14 scripts SQL** se encuentran en [sql/](sql/):
 
 | Script | Contenido |
 |---|---|
@@ -43,6 +43,13 @@ Los **12 scripts SQL** se encuentran en [sql/](sql/):
 | 10 | Procedimiento almacenado transaccional |
 | 11 | Evento de mantenimiento diario |
 | 12 | Dos roles, dos usuarios y permisos |
+| 13 | 12 consultas avanzadas: subconsultas correlacionadas, EXISTS, NOT EXISTS, IN, INTERSECT, EXCEPT, ANY, ALL, DENSE_RANK, LAG, LEAD, ROWS/RANGE, variables de sesión y CTAS temporal |
+| 14 | Diagnóstico de solo lectura: estructura, cardinalidades, recuentos, pagos, metadatos y objetos SQL |
+
+### Consultas avanzadas y validación
+El script 13 amplía la colección con 12 consultas adicionales (consultas 18–29), alineadas con los ejercicios avanzados del curso: subconsultas correlacionadas, EXISTS/NOT EXISTS, IN, INTERSECT, EXCEPT, ANY/ALL, DENSE_RANK, LAG/LEAD, marcos ROWS/RANGE, variables de sesión y creación de una tabla temporal mediante CTAS. No modifica tablas permanentes.
+
+El script 14 reúne comprobaciones de solo lectura para revisar estructura, volumen de datos, especialización ISA, productos sin variantes, ventas sin detalle, coherencia de pagos, metadatos, restricciones y objetos programables. Es un diagnóstico, no un mecanismo de reparación.
 
 ### Datos de prueba
 La vista `REGISTROS_TABLAS` se ejecutó y sus recuentos se verificaron. Los registros confirmados son:
@@ -93,6 +100,11 @@ El evento se verificó como ENABLED y la variable global `event_scheduler` como 
 - [Scripts SQL](sql/)
 - [README de los scripts SQL](sql/README.md)
 
+**Calidad y trazabilidad**
+- [Matriz de trazabilidad de los 20 ejercicios IFCD47](documentation/Matriz-Trazabilidad-IFCD47.md)
+- [Plan de pruebas y validación](documentation/Plan-Pruebas-y-Validacion.md)
+- [Guía de instalación, ejecución y mantenimiento](documentation/Guia-Instalacion-y-Ejecucion.md)
+
 ### Estado del proyecto
 | Área | Estado |
 |---|---|
@@ -106,6 +118,9 @@ El evento se verificó como ENABLED y la variable global `event_scheduler` como 
 | Procedimiento almacenado | Creado; pendiente de completar la prueba funcional controlada |
 | Evento y event_scheduler | Creación y configuración verificadas |
 | Roles, usuarios y permisos | Creación y asignaciones verificadas; falta probar el acceso iniciando sesión con cada usuario |
+| Consultas avanzadas y diagnóstico | Scripts 13 y 14 añadidos; pendientes de ejecución en MySQL local |
+| Trazabilidad de los 20 ejercicios del curso | Documentada |
+| Plan de pruebas y guía de instalación | Documentados; las pruebas locales pendientes siguen identificadas |
 | Revisión final de integridad y documentación | En curso |
 
 ### Curso
@@ -139,7 +154,7 @@ An academic project developed with **MySQL 8.4.13** to model and manage products
 The database contains **15 tables**: `CATEGORIAS`, `SUBCATEGORIAS`, `PRODUCTOS`, `ROPA`, `CALZADO`, `COMPLEMENTOS`, `VARIANTES_PRODUCTO`, `PUBLICOS_OBJETIVO`, `PRODUCTO_PUBLICO`, `SUCURSALES`, `INVENTARIO`, `CLIENTES`, `VENTAS`, `DETALLE_VENTA` and `PAGOS`.
 
 ### SQL implementation
-All **12 SQL scripts** are available in [sql/](sql/):
+All **14 SQL scripts** are available in [sql/](sql/):
 
 | Script | Contents |
 |---|---|
@@ -155,6 +170,13 @@ All **12 SQL scripts** are available in [sql/](sql/):
 | 10 | Transactional stored procedure |
 | 11 | Daily maintenance event |
 | 12 | Two roles, two users and privileges |
+| 13 | 12 advanced queries: correlated subqueries, EXISTS, NOT EXISTS, IN, INTERSECT, EXCEPT, ANY, ALL, DENSE_RANK, LAG, LEAD, ROWS/RANGE, session variables and temporary CTAS |
+| 14 | Read-only diagnostics: structure, cardinalities, counts, payments, metadata and SQL objects |
+
+### Advanced queries and validation
+Script 13 adds 12 advanced queries (queries 18–29) aligned with the course's advanced topics: correlated subqueries, EXISTS/NOT EXISTS, IN, INTERSECT, EXCEPT, ANY/ALL, DENSE_RANK, LAG/LEAD, ROWS/RANGE frames, session variables and a temporary CTAS table. It does not modify permanent tables.
+
+Script 14 provides read-only checks for structure, data volumes, ISA specialisation, products without variants, sales without details, payment consistency, metadata, constraints and programmable objects. It is diagnostic, not a repair mechanism.
 
 ### Sample data
 The `REGISTROS_TABLAS` view was executed and its counts were verified. The confirmed record counts are:
@@ -205,6 +227,11 @@ The event was verified as ENABLED and the global `event_scheduler` variable as O
 - [SQL scripts](sql/)
 - [SQL scripts README](sql/README.md)
 
+**Quality and traceability**
+- [IFCD47 20-exercise traceability matrix](documentation/Matriz-Trazabilidad-IFCD47.md)
+- [Test and validation plan](documentation/Plan-Pruebas-y-Validacion.md)
+- [Installation, execution and maintenance guide](documentation/Guia-Instalacion-y-Ejecucion.md)
+
 ### Project status
 | Area | Status |
 |---|---|
@@ -218,6 +245,9 @@ The event was verified as ENABLED and the global `event_scheduler` variable as O
 | Stored procedure | Created; controlled functional test still pending |
 | Event and event_scheduler | Creation and configuration verified |
 | Roles, users and privileges | Creation and assignments verified; login tests with each account remain pending |
+| Advanced queries and diagnostics | Scripts 13 and 14 added; pending execution in local MySQL |
+| Traceability to the 20 course exercises | Documented |
+| Test plan and installation guide | Documented; pending local tests remain explicitly identified |
 | Final integrity and documentation review | In progress |
 
 ### Course
