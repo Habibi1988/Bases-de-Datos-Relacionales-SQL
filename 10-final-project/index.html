@@ -502,14 +502,14 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 <div class="grid-2">
 <div class="panel"><h3>Implementado y verificado</h3><div class="status-list">
 <div class="status-row"><span class="status-dot done"></span><div><strong>Esquema y datos de prueba</strong><span>15 tablas, restricciones CHECK y volúmenes de datos ejecutados y comprobados.</span></div></div>
-<div class="status-row"><span class="status-dot done"></span><div><strong>Consultas y funciones</strong><span>Las 17 consultas principales están ejecutadas y las dos UDF están probadas con valores normales, límites y NULL.</span></div></div><div class="status-row"><span class="status-dot"></span><div><strong>Revalidación de INFO_TABLAS</strong><span>La vista se ha ajustado para incluir los seis campos solicitados en el requisito oficial; falta volver a ejecutar el script 07 y comprobar el resultado.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Consultas y funciones</strong><span>Las 17 consultas principales están ejecutadas y las dos UDF están probadas con valores normales, límites y NULL.</span></div></div><div class="status-row"><span class="status-dot done"></span><div><strong>Vista INFO_TABLAS</strong><span>El script 07 se volvió a ejecutar y se verificó la salida con los campos de metadatos requeridos.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Cinco triggers</strong><span>Pruebas funcionales de las reglas de detalle y pago completadas.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Evento y configuración</strong><span>Creación y configuración verificadas; el estado actual debe confirmarse en MySQL.</span></div></div>
-<div class="status-row"><span class="status-dot done"></span><div><strong>Roles y usuarios</strong><span>Creación y asignaciones de roles verificadas.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Roles, usuarios y permisos</strong><span>Se verificaron los inicios de sesión de ambas cuentas y el rechazo esperado de DELETE para el usuario estándar.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Consultas avanzadas y diagnóstico</strong><span>Los scripts 13 y 14 se ejecutaron sin errores.</span></div></div>
 </div></div>
 <div class="panel"><h3>Revisión final pendiente</h3><div class="status-list">
 <div class="status-row"><span class="status-dot"></span><div><strong>Prueba funcional controlada del procedimiento</strong><span>Comprobar el resultado en un entorno de prueba o con datos controlados antes de modificar ventas.</span></div></div>
-<div class="status-row"><span class="status-dot"></span><div><strong>Inicio de sesión con cada usuario</strong><span>Validar los permisos efectivos de admin_tienda y usuario_tienda.</span></div></div>
 <div class="status-row"><span class="status-dot"></span><div><strong>Revisión final de integridad y documentación</strong><span>Revisar las reglas de participación y especialización que requieren controles adicionales.</span></div></div>
 </div><div class="callout">La documentación identifica límites concretos: las FK no garantizan por sí solas que cada producto tenga exactamente un subtipo ni que cada producto tenga una variante o cada venta una línea de detalle.</div></div>
 </div></div></section>
