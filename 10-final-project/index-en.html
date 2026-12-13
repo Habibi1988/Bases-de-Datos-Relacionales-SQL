@@ -502,14 +502,14 @@ ORDER BY ventas_completadas DESC;</code></pre></details>
 <div class="grid-2">
 <div class="panel"><h3>Implemented and verified</h3><div class="status-list">
 <div class="status-row"><span class="status-dot done"></span><div><strong>Schema and sample data</strong><span>15 tables, CHECK constraints and data volumes executed and verified.</span></div></div>
-<div class="status-row"><span class="status-dot done"></span><div><strong>Queries and functions</strong><span>The 17 core queries have been executed, and both UDFs have been tested with normal, boundary and NULL values.</span></div></div><div class="status-row"><span class="status-dot"></span><div><strong>INFO_TABLAS revalidation</strong><span>The view has been updated to include the six fields required by the official brief; script 07 still needs to be rerun and its output checked.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Queries and functions</strong><span>The 17 core queries have been executed, and both UDFs have been tested with normal, boundary and NULL values.</span></div></div><div class="status-row"><span class="status-dot done"></span><div><strong>INFO_TABLAS view</strong><span>Script 07 was rerun and its output was checked for the required metadata fields.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Five triggers</strong><span>Functional tests of the sales-detail and payment rules completed.</span></div></div>
 <div class="status-row"><span class="status-dot done"></span><div><strong>Event and configuration</strong><span>Creation and configuration verified; the current status must be confirmed in MySQL.</span></div></div>
-<div class="status-row"><span class="status-dot done"></span><div><strong>Roles and users</strong><span>Creation and role assignments verified.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Roles, users and permissions</strong><span>Both accounts were used to verify login, and DELETE was correctly denied to the standard user.</span></div></div>
+<div class="status-row"><span class="status-dot done"></span><div><strong>Advanced queries and diagnostics</strong><span>Scripts 13 and 14 executed without errors.</span></div></div>
 </div></div>
 <div class="panel"><h3>Final review pending</h3><div class="status-list">
 <div class="status-row"><span class="status-dot"></span><div><strong>Controlled procedure test</strong><span>Check the result in a test environment or with controlled data before modifying sales.</span></div></div>
-<div class="status-row"><span class="status-dot"></span><div><strong>Log in as each user</strong><span>Verify the effective permissions of admin_tienda and usuario_tienda.</span></div></div>
 <div class="status-row"><span class="status-dot"></span><div><strong>Final integrity and documentation review</strong><span>Review participation and specialization rules that require additional controls.</span></div></div>
 </div><div class="callout">The documentation identifies specific limitations: foreign keys alone do not guarantee that each product has exactly one subtype, that every product has a variant or that every sale has a detail line.</div></div>
 </div></div></section>
