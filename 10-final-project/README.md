@@ -114,15 +114,15 @@ El evento se verificó como ENABLED y la variable global `event_scheduler` como 
 | Análisis 1FN, 2FN y 3FN | Documentado |
 | DDL, restricciones y datos de prueba | Ejecutados en MySQL |
 | Consultas | Ejecutadas en MySQL |
-| Vistas | Ejecutadas anteriormente; `INFO_TABLAS` se ha ajustado a los campos exactos del requisito y debe volver a ejecutarse y verificarse |
+| Vistas | Las tres vistas se ejecutaron; `INFO_TABLAS` se volvió a ejecutar y su salida se verificó |
 | Dos UDF y cinco triggers | Ejecutados; pruebas funcionales de los triggers completadas |
 | Procedimiento almacenado | Creado; pendiente de completar la prueba funcional controlada |
 | Evento y event_scheduler | Creación y configuración verificadas |
-| Roles, usuarios y permisos | Creación y asignaciones verificadas; falta probar el acceso iniciando sesión con cada usuario |
-| Consultas avanzadas y diagnóstico | Scripts 13 y 14 añadidos; pendientes de ejecución en MySQL local |
+| Roles, usuarios y permisos | Inicio de sesión probado con ambas cuentas; se verificó que el usuario estándar no puede ejecutar `DELETE` |
+| Consultas avanzadas y diagnóstico | Scripts 13 y 14 ejecutados sin errores |
 | Trazabilidad de los 20 ejercicios del curso | Documentada |
 | Plan de pruebas y guía de instalación | Documentados; las pruebas locales pendientes siguen identificadas |
-| Revisión final de integridad y documentación | En curso |
+| Prueba funcional del procedimiento | Pendiente; no se ejecutó la operación que cambia ventas |\n| Revisión final de integridad y documentación | En curso |
 
 ### Curso
 - **Curso:** Programació amb SQL i bases de dades relacionals (IFCD47)
@@ -241,15 +241,15 @@ The event was verified as ENABLED and the global `event_scheduler` variable as O
 | Relational model (15 tables) | Diagram and specification available; final cross-check pending |
 | 1NF, 2NF and 3NF analysis | Documented |
 | DDL, constraints and sample data | Executed in MySQL |
-| Queries | Executed in MySQL |\n| Views | Previously executed; `INFO_TABLAS` has been aligned with the exact required fields and must be rerun and verified |
+| Queries | Executed in MySQL |\n| Views | All three views were executed; `INFO_TABLAS` was rerun and its output verified |
 | Two UDFs and five triggers | Executed; trigger functional tests completed |
 | Stored procedure | Created; controlled functional test still pending |
 | Event and event_scheduler | Creation and configuration verified |
-| Roles, users and privileges | Creation and assignments verified; login tests with each account remain pending |
-| Advanced queries and diagnostics | Scripts 13 and 14 added; pending execution in local MySQL |
+| Roles, users and privileges | Both accounts were used to verify login; the standard user was correctly denied `DELETE` |
+| Advanced queries and diagnostics | Scripts 13 and 14 executed without errors |
 | Traceability to the 20 course exercises | Documented |
 | Test plan and installation guide | Documented; pending local tests remain explicitly identified |
-| Final integrity and documentation review | In progress |
+| Stored procedure functional test | Pending; the operation that changes sales was not executed |\n| Final integrity and documentation review | In progress |
 
 ### Course
 - **Course:** Programació amb SQL i bases de dades relacionals (IFCD47)
