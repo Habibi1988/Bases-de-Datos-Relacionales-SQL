@@ -5,47 +5,44 @@
 
 ## Español
 
-Portafolio práctico sobre diseño de bases de datos, modelado relacional y desarrollo SQL, realizado en el curso **Programació amb SQL i bases de dades relacionals (IFCD47)** de **CIFO La Violeta, Barcelona**.
+Portafolio práctico de diseño de bases de datos, modelado relacional y desarrollo SQL, realizado durante el curso **Programació amb SQL i bases de dades relacionals (IFCD47)** en **CIFO La Violeta, Barcelona**.
 
 ### Proyecto final destacado
-**Base de Datos para una Tienda de Moda Omnicanal**
 
-Proyecto educativo independiente centrado en la gestión omnicanal de una tienda de moda.
+**Sistema de Gestión de una Tienda de Moda Omnicanal**
 
-El modelo lógico aprobado contiene **15 tablas** para categorías, subtipos de producto (ISA Total y Disjunta), variantes y SKU, públicos objetivo, sucursales, inventario, clientes, ventas, líneas de venta y pagos.
+Proyecto académico desarrollado con **MySQL 8.4.13**. El modelo lógico contiene 15 tablas y la implementación incluye 14 scripts SQL, datos de prueba, consultas, vistas, funciones, triggers, un procedimiento transaccional, un evento programado y gestión de roles y usuarios.
 
-### Entregables
-- [Resumen del proyecto](10-final-project/README.md)
-- [Diagrama Entidad–Relación (SVG)](10-final-project/er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.svg)
-- [Diagrama del Modelo Relacional (PDF)](10-final-project/relational-model/Modelo-Relacional-15-Tablas.pdf)
-- [Especificación del Modelo Relacional](10-final-project/relational-model/Modelo-Relacional-Tienda-Moda.md)
-- [Diagrama de Normalización (SVG)](10-final-project/documentation/Normalizacion-Tienda-Moda.svg)
-- [Análisis de Normalización](10-final-project/documentation/Normalizacion-Tienda-Moda.md)
-
-La implementación SQL, los datos de prueba, las consultas y los objetos avanzados de base de datos se abordarán en etapas posteriores.
+- [Página web del proyecto (español)](10-final-project/index.html)
+- [Project website (English)](10-final-project/index-en.html)
+- [Memoria y documentación del proyecto](10-final-project/README.md)
+- [Entrega MF02 para SOC (PDF)](10-final-project/SOC_Entrega_MF02_Tienda_Moda_Omnicanal.pdf)
+- [Guía de los 14 scripts SQL (PDF)](10-final-project/Guia_Explicativa_14_Scripts_SQL_Tienda_Moda_ES.pdf)
+- [Presentación final (PowerPoint)](10-final-project/Presentacion_Final_Tienda_Moda_Omnicanal.pptx)
+- [Guion de demostración y pruebas SQL](10-final-project/Guion_Demostracion_y_Pruebas_SQL_Tienda_Moda.sql)
+- [Carpeta con los 14 scripts SQL](10-final-project/sql/)
+- [Diagrama Entidad–Relación (PDF)](10-final-project/er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf)
+- [Modelo relacional de 15 tablas (PDF)](10-final-project/relational-model/Modelo-Relacional-15-Tablas.pdf)
+- [Análisis de normalización](10-final-project/documentation/Normalizacion-Tienda-Moda.md)
 
 ### Ejercicios del curso
+
+- [Índice de ejercicios prácticos](exercises/README.md)
 - [Ejercicio 1 — Artículos y encargos](exercises/exercise-01-articles-and-orders/README.md)
-- [Ejercicio 2 — Facturas y productos](exercises/exercise-02-sales-system/README.md)
+- [Ejercicio 2 — Sistema de ventas](exercises/exercise-02-sales-system/README.md)
 - [Ejercicio 3 — Carreteras](exercises/exercise-03-roads/README.md)
 - [Ejercicio 4 — Sistema de vuelos](exercises/exercise-04-flight-system/README.md)
-- [Ejercicio 5 — Empresa de transporte de mercancías](exercises/exercise-05-freight-transport/README.md)
+- [Ejercicio 5 — Transporte de mercancías](exercises/exercise-05-freight-transport/README.md)
+- [Ejercicios 6–20 — Consultas y programación SQL](exercises/)
 
-### Ejercicios prácticos
-- [Índice de los cinco ejercicios](exercises/README.md)
+### Material del curso por temas
 
-### Estructura del repositorio
+Los directorios numerados del 01 al 09 reúnen apuntes, ejercicios y entregables organizados por los principales bloques del curso: fundamentos, modelado E/R, normalización, DDL, DML, consultas, JOIN, vistas, funciones, triggers, procedimientos y seguridad.
+
+### Estructura principal
+
 ```text
 .
-├── databases/
-│   ├── jardineria/
-│   └── nomina/
-├── exercises/
-│   ├── exercise-01-articles-and-orders/
-│   ├── exercise-02-sales-system/
-│   ├── exercise-03-roads/
-│   ├── exercise-04-flight-system/
-│   └── exercise-05-freight-transport/
 ├── 01-database-fundamentals/
 ├── 02-er-diagrams-and-relational-models/
 ├── 03-database-normalization/
@@ -55,56 +52,77 @@ La implementación SQL, los datos de prueba, las consultas y los objetos avanzad
 ├── 07-views-and-functions/
 ├── 08-triggers-and-stored-procedures/
 ├── 09-database-security/
+├── databases/
+├── docs/
+├── exercises/
 └── 10-final-project/
     ├── documentation/
     ├── er-diagram/
     ├── relational-model/
-    ├── sql/
-    ├── queries/
-    └── results/
+    └── sql/
 ```
 
 ### Información del curso
+
 - **Curso:** Programació amb SQL i bases de dades relacionals (IFCD47)
 - **Centro:** CIFO La Violeta
 - **Ubicación:** Barcelona, España
-- **Estado:** En desarrollo
 
 ---
 
 ## English
 
-This practical portfolio documents database design, relational modelling and SQL development completed as part of the **Programació amb SQL i bases de dades relacionals (IFCD47)** course at **CIFO La Violeta, Barcelona**.
+A practical portfolio of database design, relational modelling and SQL development completed during the **Programació amb SQL i bases de dades relacionals (IFCD47)** course at **CIFO La Violeta, Barcelona**.
 
 ### Featured final project
-**Omnichannel Fashion Retail Database**
 
-An independent educational project focused on omnichannel fashion retail operations.
+**Omnichannel Fashion Store Management System**
 
-The approved logical model contains **15 tables** for product categories, product subtypes (ISA Total and Disjoint), variants and SKUs, target audiences, stores, inventory, customers, sales, sales lines and payments.
+An academic project developed with **MySQL 8.4.13**. The logical model contains 15 tables and the implementation includes 14 SQL scripts, sample data, queries, views, functions, triggers, a transactional stored procedure, a scheduled event, and role/user management.
 
-### Deliverables
-- [Final project overview](10-final-project/README.md)
-- [Entity–Relationship diagram (SVG)](10-final-project/er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.svg)
-- [Relational Model diagram (PDF)](10-final-project/relational-model/Modelo-Relacional-15-Tablas.pdf)
-- [Relational Model specification](10-final-project/relational-model/Modelo-Relacional-Tienda-Moda.md)
-- [Normalization diagram (SVG)](10-final-project/documentation/Normalizacion-Tienda-Moda.svg)
+- [Project website (English)](10-final-project/index-en.html)
+- [Página web del proyecto (español)](10-final-project/index.html)
+- [Project report and documentation](10-final-project/README.md)
+- [SOC MF02 submission (PDF)](10-final-project/SOC_Entrega_MF02_Tienda_Moda_Omnicanal.pdf)
+- [Guide to all 14 SQL scripts (PDF)](10-final-project/Guia_Explicativa_14_Scripts_SQL_Tienda_Moda_ES.pdf)
+- [Final presentation (PowerPoint)](10-final-project/Presentacion_Final_Tienda_Moda_Omnicanal.pptx)
+- [SQL demonstration and test runbook](10-final-project/Guion_Demostracion_y_Pruebas_SQL_Tienda_Moda.sql)
+- [The 14 SQL scripts](10-final-project/sql/)
+- [Entity–Relationship diagram (PDF)](10-final-project/er-diagram/Diagrama-ER-Tienda-Moda-Omnicanal.pdf)
+- [15-table relational model (PDF)](10-final-project/relational-model/Modelo-Relacional-15-Tablas.pdf)
 - [Normalization analysis](10-final-project/documentation/Normalizacion-Tienda-Moda.md)
 
-SQL implementation, sample data, queries and advanced database objects will be addressed in later stages.
-
 ### Course exercises
-- [Browse all five practical exercises](exercises/README.md)
-- [Exercise 1 — Articles and Orders](exercises/exercise-01-articles-and-orders/README.md)
-- [Exercise 2 — Sales System](exercises/exercise-02-sales-system/README.md)
-- [Exercise 3 — Roads](exercises/exercise-03-roads/README.md)
-- [Exercise 4 — Flight System](exercises/exercise-04-flight-system/README.md)
-- [Exercise 5 — Freight Transport Company](exercises/exercise-05-freight-transport/README.md)
+
+- [Browse practical exercises](exercises/README.md)
+- [Exercises 1–5](exercises/)
+- [Exercises 6–20 — SQL queries and programming](exercises/)
+
+### Course materials by topic
+
+The numbered directories 01–09 contain notes, exercises and deliverables covering database fundamentals, E/R modelling, normalization, DDL, DML, queries, JOINs, views, functions, triggers, stored procedures and database security.
+
+### Main repository structure
+
+```text
+.
+├── 01-database-fundamentals/
+├── 02-er-diagrams-and-relational-models/
+├── 03-database-normalization/
+├── 04-sql-ddl/
+├── 05-sql-dml-and-queries/
+├── 06-joins-subqueries-and-ctes/
+├── 07-views-and-functions/
+├── 08-triggers-and-stored-procedures/
+├── 09-database-security/
+├── databases/
+├── docs/
+├── exercises/
+└── 10-final-project/
+```
 
 ### Course information
+
 - **Course:** Programació amb SQL i bases de dades relacionals (IFCD47)
 - **Institution:** CIFO La Violeta
 - **Location:** Barcelona, Spain
-- **Status:** In progress
-
-The repository also contains five practical exercises, each organised as a standalone mini-project, as well as course learning materials organised by topic. The portfolio is updated progressively as the course advances.
