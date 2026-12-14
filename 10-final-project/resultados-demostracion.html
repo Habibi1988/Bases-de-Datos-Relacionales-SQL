@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demostración SQL: scripts y resultados | Tienda de Moda Omnicanal</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf3fb;--muted:#a6b5c9;--accent:#65d6ad;--line:#293951;--blue:#85b8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{width:min(1050px,calc(100% - 32px));margin:auto}header{padding:42px 0;background:linear-gradient(140deg,#102238,#0b1220);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:8px 0 14px}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:.8rem}
+p{color:var(--muted)}a{color:var(--blue)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}.btn.primary{background:var(--accent);color:#092018;border-color:var(--accent)}
+section{padding:28px 0}.notice,.section{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;margin:14px 0}
+.notice strong{color:var(--accent)}h2{font-size:1.45rem;margin:0 0 8px}h3{font-size:1.05rem;margin:18px 0 8px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}summary{cursor:pointer;padding:16px 18px;font-weight:750}details[open] summary{border-bottom:1px solid var(--line);color:var(--accent)}
+.content{padding:16px 18px}.result{border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel2);border-radius:0 8px 8px 0;margin:12px 0;color:#dce8f6}
+pre{overflow:auto;background:#08101d;border:1px solid var(--line);border-radius:9px;padding:14px;color:#d7e6f7;font-size:.86rem;line-height:1.55}code{font-family:Consolas,monospace}.small{font-size:.88rem}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}
+@media(max-width:600px){.content{padding:12px}summary{padding:14px}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Proyecto final · IFCD47 · MySQL 8.4.13</div>
+<h1>Demostración SQL: scripts y resultados</h1>
+<p>Sistema de Gestión de una Tienda de Moda Omnicanal. Cada apartado presenta el objetivo, una consulta o bloque SQL representativo y el resultado que debe observarse al ejecutarlo en la base de datos.</p>
+<div class="actions"><a class="btn primary" href="Guion_Demostracion_y_Pruebas_SQL_Tienda_Moda.sql">Abrir guion SQL completo</a><a class="btn" href="INSTALADOR_COMPLETO_TIENDA_MODA.sql">Instalador de los 14 scripts</a><a class="btn" href="index.html">Volver al proyecto</a></div></div></header>
+<main class="wrap">
+<section><div class="notice"><strong>Importante sobre los resultados:</strong> el archivo maestro contiene consultas y resultados esperados, pero no incluye capturas ni exportaciones de resultados reales de una ejecución completa. Por eso, esta página describe qué debe devolver cada bloque y qué significa; no inventa filas, importes ni recuentos dinámicos. Los valores concretos dependen de los datos instalados y deben confirmarse en MySQL Workbench.</div></section>
+
+<details open><summary>0. Entorno y conexión</summary><div class="content">
+<p><b>Objetivo:</b> verificar versión del servidor, esquema activo, usuario y rol.</p>
+<pre><code>SELECT VERSION() AS version_mysql, DATABASE() AS base_de_datos_actual,
+       CURRENT_USER() AS usuario_actual, CURRENT_ROLE() AS rol_actual;
+SHOW TABLES;</code></pre>
+<div class="result"><b>Resultado esperado:</b> servidor MySQL 8.4.x, base de datos <code>tienda_moda_omnicanal</code> y la identidad de la conexión actual. La lista debe incluir las tablas y vistas creadas por el proyecto.</div>
+</div></details>
+
+<details><summary>1. Modelo relacional, tablas y restricciones</summary><div class="content">
+<p><b>Objetivo:</b> inspeccionar estructura, motores, claves foráneas y restricciones CHECK.</p>
+<pre><code>SELECT TABLE_NAME, ENGINE, TABLE_TYPE
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = DATABASE()
+ORDER BY TABLE_TYPE, TABLE_NAME;
+
+SELECT tc.TABLE_NAME, tc.CONSTRAINT_NAME, cc.CHECK_CLAUSE
+FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS tc
+JOIN INFORMATION_SCHEMA.CHECK_CONSTRAINTS cc
+ ON cc.CONSTRAINT_SCHEMA=tc.CONSTRAINT_SCHEMA
+AND cc.CONSTRAINT_NAME=tc.CONSTRAINT_NAME
+WHERE tc.CONSTRAINT_SCHEMA=DATABASE()
+AND tc.CONSTRAINT_TYPE='CHECK';</code></pre>
+<div class="result"><b>Resultado esperado:</b> 15 tablas base, además de 3 vistas si la instalación está completa. El inventario de CHECK debe mostrar las 10 restricciones definidas en el proyecto. Las consultas de INFORMATION_SCHEMA permiten revisar PK/FK y reglas de actualización/eliminación.</div>
+</div></details>
+
+<details><summary>2. Datos, recuentos y calidad</summary><div class="content">
+<p><b>Objetivo:</b> consultar recuentos exactos mediante la vista <code>registros_tablas</code> y comprobar la especialización de productos.</p>
+<pre><code>SELECT nombre_tabla, total_registros
+FROM registros_tablas
+ORDER BY nombre_tabla;
+
+SELECT COUNT(*) AS productos_con_especializacion_incorrecta
+FROM PRODUCTOS p
+LEFT JOIN ROPA r ON r.pk_producto=p.pk_producto
+LEFT JOIN CALZADO z ON z.pk_producto=p.pk_producto
+LEFT JOIN COMPLEMENTOS c ON c.pk_producto=p.pk_producto
+WHERE (r.pk_producto IS NOT NULL) +
+      (z.pk_producto IS NOT NULL) +
+      (c.pk_producto IS NOT NULL) <> 1;</code></pre>
+<div class="result"><b>Resultado esperado:</b> la primera consulta devuelve una fila por cada una de las 15 tablas con su número real de registros. La segunda debe devolver <code>0</code> si cada producto pertenece exactamente a una de las tres tablas de especialización. Los recuentos se deben leer de la ejecución real, no inferirse de comentarios del script.</div>
+</div></details>
+
+<details><summary>3. Consultas principales (Q01–Q17)</summary><div class="content">
+<p><b>Objetivo:</b> demostrar filtros, ordenación, INNER/LEFT JOIN, relaciones N:M, agregaciones, subconsultas, CTE y funciones de ventana.</p>
+<pre><code>-- Q02: producto + subcategoría + categoría
+SELECT p.pk_producto, p.nombre_producto, c.nombre_categoria,
+       sc.nombre_subcategoria, p.precio_base
+FROM PRODUCTOS p
+JOIN SUBCATEGORIAS sc ON p.fk_subcategoria=sc.pk_subcategoria
+JOIN CATEGORIAS c ON sc.fk_categoria=c.pk_categoria
+ORDER BY c.nombre_categoria, sc.nombre_subcategoria,
+         p.nombre_producto
+LIMIT 50;
+
+-- Q10: productos más vendidos
+SELECT p.pk_producto, p.nombre_producto,
+       SUM(dv.cantidad) AS unidades_vendidas
+FROM PRODUCTOS p
+JOIN VARIANTES_PRODUCTO vp ON p.pk_producto=vp.fk_producto
+JOIN DETALLE_VENTA dv ON vp.pk_variante=dv.fk_variante
+JOIN VENTAS v ON dv.fk_venta=v.pk_venta
+WHERE v.estado_venta='Completada'
+GROUP BY p.pk_producto,p.nombre_producto
+ORDER BY unidades_vendidas DESC LIMIT 20;</code></pre>
+<div class="result"><b>Resultado esperado:</b> Q01–Q17 devuelven conjuntos de datos de negocio: catálogo filtrado, jerarquía de categorías, stock bajo, públicos objetivo, ventas por cliente/sucursal, ingresos por periodo, productos por encima de medias, top ventas, rankings, acumulados, última venta por cliente, días hasta el pago y valoración de inventario. El número de filas y sus valores dependen de los datos presentes.</div>
+</div></details>
+
+<details><summary>4. Consultas avanzadas (Q18–Q29)</summary><div class="content">
+<p><b>Objetivo:</b> demostrar subconsulta correlacionada, EXISTS/NOT EXISTS, IN, INTERSECT, EXCEPT, ANY/ALL, DENSE_RANK, LAG/LEAD, ROWS/RANGE, variables de sesión y tabla temporal.</p>
+<pre><code>-- Q25: ranking de precios dentro de cada categoría
+WITH productos_clasificados AS (
+ SELECT p.pk_producto,p.nombre_producto,c.nombre_categoria,
+        p.precio_base,
+        DENSE_RANK() OVER (
+          PARTITION BY c.pk_categoria
+          ORDER BY p.precio_base DESC
+        ) AS posicion_precio
+ FROM PRODUCTOS p
+ JOIN SUBCATEGORIAS sc ON p.fk_subcategoria=sc.pk_subcategoria
+ JOIN CATEGORIAS c ON sc.fk_categoria=c.pk_categoria
+)
+SELECT * FROM productos_clasificados
+WHERE posicion_precio<=10
+ORDER BY nombre_categoria,posicion_precio,nombre_producto;
+
+-- Q28: variable de sesión
+SET @ciudad='Barcelona';
+SELECT s.nombre_sucursal,s.ciudad,COUNT(v.pk_venta) AS ventas_registradas
+FROM SUCURSALES s LEFT JOIN VENTAS v
+ ON v.fk_sucursal=s.pk_sucursal
+WHERE s.ciudad=@ciudad
+GROUP BY s.pk_sucursal,s.nombre_sucursal,s.ciudad;</code></pre>
+<div class="result"><b>Resultado esperado:</b> Q18–Q29 permiten comparar precios dentro de categorías, identificar productos con/sin ventas o stock, cruzar clientes por canal, aplicar comparadores de subconsultas, calcular rankings y variaciones mensuales y generar un resumen temporal por mes/canal. La tabla temporal Q29 se elimina al final del bloque.</div>
+</div></details>
+
+<details><summary>5. Tres vistas</summary><div class="content">
+<p><b>Objetivo:</b> presentar metadatos de columnas, recuentos de filas e inventario de objetos de la base de datos.</p>
+<pre><code>SELECT * FROM info_tablas ORDER BY `Tabla`, posicion_columna;
+SELECT * FROM registros_tablas ORDER BY nombre_tabla;
+SELECT * FROM estructura_bbdd ORDER BY tipo_objeto,nombre_objeto;</code></pre>
+<div class="result"><b>Resultado esperado:</b> <code>info_tablas</code> documenta columnas; <code>registros_tablas</code> devuelve recuentos reales por tabla; <code>estructura_bbdd</code> enumera objetos técnicos del esquema, como tablas, vistas, triggers y rutinas.</div>
+</div></details>
+
+<details><summary>6. Dos funciones definidas por el usuario (UDF)</summary><div class="content">
+<p><b>Objetivo:</b> probar el cálculo de precio con IVA y la clasificación del stock.</p>
+<pre><code>SELECT fn_calcular_precio_con_iva(100.00,21.00) AS precio_con_iva;
+SELECT fn_clasificar_stock(0,5) AS caso_1,
+       fn_clasificar_stock(3,5) AS caso_2,
+       fn_clasificar_stock(12,5) AS caso_3;</code></pre>
+<div class="result"><b>Resultado esperado:</b> el primer SELECT devuelve <code>121.00</code>. El segundo devuelve, respectivamente, <code>AGOTADO</code>, <code>REPOSICION NECESARIA</code> y <code>STOCK SUFICIENTE</code>.</div>
+</div></details>
+
+<details><summary>7. Cinco triggers y pruebas negativas</summary><div class="content">
+<p><b>Objetivo:</b> comprobar que las reglas de negocio bloquean modificaciones no válidas en detalles de venta y pagos.</p>
+<pre><code>SELECT TRIGGER_NAME, EVENT_MANIPULATION,
+       EVENT_OBJECT_TABLE, ACTION_TIMING
+FROM INFORMATION_SCHEMA.TRIGGERS
+WHERE TRIGGER_SCHEMA=DATABASE()
+ORDER BY EVENT_OBJECT_TABLE,TRIGGER_NAME;</code></pre>
+<div class="result"><b>Resultado esperado:</b> aparecen cinco triggers. Las pruebas negativas comentadas deben ejecutarse individualmente y producir SIGNAL/error: no se permite añadir, modificar o eliminar líneas de ventas cerradas; tampoco registrar pagos en ventas no completadas ni cambiar el importe del pago para que no coincida con el total de la venta. No descomentar todas las pruebas a la vez.</div>
+</div></details>
+
+<details><summary>8. Procedimiento almacenado: mantenimiento de ventas pendientes</summary><div class="content">
+<p><b>Objetivo:</b> revisar qué ventas pendientes antiguas, sin pago, serían candidatas a cancelación.</p>
+<pre><code>SELECT v.pk_venta,v.fecha_venta,v.estado_venta
+FROM VENTAS v
+WHERE v.estado_venta='Pendiente'
+AND v.fecha_venta < DATE_SUB(NOW(),INTERVAL 90 DAY)
+AND NOT EXISTS (
+ SELECT 1 FROM PAGOS p WHERE p.fk_venta=v.pk_venta
+)
+ORDER BY v.fecha_venta;</code></pre>
+<div class="result"><b>Resultado esperado:</b> consulta de solo lectura que lista candidatas; el COUNT asociado informa cuántas hay. La prueba con parámetro 0 debe generar SQLSTATE 45000 / error 1644. La llamada con 90 días sí modifica estados, por lo que no debe ejecutarse durante una demostración sin autorización.</div>
+</div></details>
+
+<details><summary>9. Evento programado</summary><div class="content">
+<p><b>Objetivo:</b> comprobar la configuración del planificador y la existencia del evento diario.</p>
+<pre><code>SHOW VARIABLES LIKE 'event_scheduler';
+SELECT EVENT_NAME,STATUS,EVENT_TYPE,INTERVAL_VALUE,
+       INTERVAL_FIELD,STARTS,LAST_EXECUTED
+FROM INFORMATION_SCHEMA.EVENTS
+WHERE EVENT_SCHEMA=DATABASE()
+AND EVENT_NAME='ev_mantenimiento_ventas_diario';</code></pre>
+<div class="result"><b>Resultado esperado:</b> se muestra el valor ON/OFF de <code>event_scheduler</code> y el estado del evento. Para que el evento se ejecute automáticamente, el planificador debe estar activado y el evento habilitado. Activarlo globalmente requiere privilegios administrativos.</div>
+</div></details>
+
+<details><summary>10. Roles, usuarios y permisos</summary><div class="content">
+<p><b>Objetivo:</b> comparar la cuenta administradora con la cuenta estándar.</p>
+<pre><code>SHOW GRANTS FOR 'admin_tienda'@'localhost';
+SHOW GRANTS FOR 'usuario_tienda'@'localhost';
+
+-- En conexión como admin_tienda:
+DELETE FROM CLIENTES WHERE 1=0;
+
+-- En conexión como usuario_tienda:
+DELETE FROM CATEGORIAS WHERE 1=0;</code></pre>
+<div class="result"><b>Resultado esperado:</b> el DELETE del administrador está permitido y afecta 0 filas. El DELETE del usuario estándar debe ser rechazado con error 1142 (DELETE command denied). En ambas cuentas, SELECT debe estar permitido. Ejecutar cada prueba en una conexión autenticada con el usuario correspondiente.</div>
+</div></details>
+
+<details><summary>11. Diagnóstico y resumen de objetos</summary><div class="content">
+<p><b>Objetivo:</b> obtener una fotografía final del esquema y comprobar objetos instalados.</p>
+<pre><code>SELECT
+ (SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES
+  WHERE TABLE_SCHEMA=DATABASE()
+  AND TABLE_TYPE='BASE TABLE') AS tablas,
+ (SELECT COUNT(*) FROM INFORMATION_SCHEMA.VIEWS
+  WHERE TABLE_SCHEMA=DATABASE()) AS vistas,
+ (SELECT COUNT(*) FROM INFORMATION_SCHEMA.TRIGGERS
+  WHERE TRIGGER_SCHEMA=DATABASE()) AS triggers,
+ (SELECT COUNT(*) FROM INFORMATION_SCHEMA.ROUTINES
+  WHERE ROUTINE_SCHEMA=DATABASE()
+  AND ROUTINE_TYPE='FUNCTION') AS funciones,
+ (SELECT COUNT(*) FROM INFORMATION_SCHEMA.ROUTINES
+  WHERE ROUTINE_SCHEMA=DATABASE()
+  AND ROUTINE_TYPE='PROCEDURE') AS procedimientos,
+ (SELECT COUNT(*) FROM INFORMATION_SCHEMA.EVENTS
+  WHERE EVENT_SCHEMA=DATABASE()) AS eventos;</code></pre>
+<div class="result"><b>Resultado esperado:</b> el resumen cuantifica tablas, vistas, triggers, funciones, procedimientos y eventos. En una instalación completa se esperan 15 tablas, 3 vistas, 5 triggers, 2 funciones, 1 procedimiento y 1 evento. Si los valores difieren, revisar la instalación y los permisos de visibilidad.</div>
+</div></details>
+
+<details><summary>12. Verificación rápida de negocio</summary><div class="content">
+<p><b>Objetivo:</b> mostrar ejemplos fáciles de explicar en una presentación: catálogo, stock bajo, top ventas e ingresos mensuales.</p>
+<pre><code>-- Stock bajo
+SELECT vp.sku,p.nombre_producto,s.nombre_sucursal,
+       i.cantidad_disponible,i.stock_minimo
+FROM INVENTARIO i
+JOIN VARIANTES_PRODUCTO vp ON i.fk_variante=vp.pk_variante
+JOIN PRODUCTOS p ON vp.fk_producto=p.pk_producto
+JOIN SUCURSALES s ON i.fk_sucursal=s.pk_sucursal
+WHERE i.cantidad_disponible<=i.stock_minimo
+ORDER BY i.cantidad_disponible LIMIT 10;
+
+-- Ingresos mensuales
+SELECT DATE_FORMAT(fecha_pago,'%Y-%m') AS periodo,
+       COUNT(*) AS numero_pagos,ROUND(SUM(importe),2) AS ingresos
+FROM PAGOS WHERE estado_pago='Pagado'
+GROUP BY DATE_FORMAT(fecha_pago,'%Y-%m')
+ORDER BY periodo;</code></pre>
+<div class="result"><b>Resultado esperado:</b> la consulta de stock devuelve variantes cuyo stock disponible es igual o inferior al mínimo; la consulta de ingresos devuelve una fila por mes con número de pagos confirmados e importe total. Los importes y nombres concretos deben copiarse del resultado real de Workbench.</div>
+</div></details>
+
+<section><div class="notice"><h2>Cómo documentar los resultados reales</h2><p>Para convertir los resultados esperados en evidencia verificable, ejecutar cada bloque en MySQL Workbench y guardar una captura o exportación de la cuadrícula de resultados. En las pruebas negativas, documentar el código y mensaje de error esperado. No mostrar contraseñas generadas ni datos personales de clientes.</p></div></section>
+</main><footer><div class="wrap">Proyecto IFCD47 · Sistema de Gestión de una Tienda de Moda Omnicanal · MySQL Community Server 8.4.13</div></footer>
+</body></html>
