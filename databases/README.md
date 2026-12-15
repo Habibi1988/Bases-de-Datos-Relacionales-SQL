@@ -1,29 +1,25 @@
-# Databases | Bases de datos
+# Practice Databases | Bases de datos de práctica
 
 [Español](#español) · [English](#english)
 
 ## Español
 
-Esta carpeta reúne las bases de datos de práctica utilizadas en los ejercicios del curso. Separa los esquemas y datos de origen de las consultas y soluciones de cada ejercicio.
+Esta carpeta contiene dos bases de datos utilizadas como entorno de práctica para consultas y ejercicios SQL.
 
-| Base de datos | Descripción | Utilizada en |
+| Base de datos | Contenido | Archivos |
 |---|---|---|
-| [Jardinería](jardineria/README.md) | Gestión de clientes, empleados, oficinas, productos, pedidos y pagos | Ejercicios SQL |
-| [Nómina](nomina/README.md) | Gestión de empleados, departamentos, cargos y datos salariales | Ejercicios SQL |
+| [Jardinería](jardineria/README.md) | Clientes, empleados, oficinas, productos, pedidos y pagos | [Scripts SQL](jardineria/scripts.sql) |
+| [Nómina](nomina/README.md) | Empleados, departamentos, cargos y datos salariales | [Scripts SQL](nomina/scripts.sql) |
 
-Los scripts de creación de esquemas y carga de datos se añadirán a la carpeta correspondiente cuando estén disponibles y verificados.
-
-**Nota:** La base de datos del proyecto final de tienda de moda se documenta e implementa dentro de [10-final-project](../10-final-project/README.md), no en esta carpeta.
+Cada subcarpeta incluye una descripción de su estructura y el script SQL disponible. La base de datos principal del portafolio, la tienda de moda omnicanal, está documentada por separado en [10-final-project](../10-final-project/README.md).
 
 ## English
 
-This folder groups the practice databases used throughout the course exercises. It keeps source schemas and data separate from the queries and solutions for each exercise.
+This directory contains two databases used as practice environments for SQL queries and exercises.
 
-| Database | Description | Used in |
+| Database | Contents | Files |
 |---|---|---|
-| [Jardinería](jardineria/README.md) | Customers, employees, offices, products, orders and payments | SQL exercises |
-| [Nómina](nomina/README.md) | Employees, departments, job positions and salary data | SQL exercises |
+| [Jardinería](jardineria/README.md) | Customers, employees, offices, products, orders and payments | [SQL scripts](jardineria/scripts.sql) |
+| [Nómina](nomina/README.md) | Employees, departments, job positions and salary data | [SQL scripts](nomina/scripts.sql) |
 
-Database creation and data-loading scripts will be added to each corresponding folder once they are available and verified.
-
-**Note:** The fashion retail final-project database is documented and implemented inside [10-final-project](../10-final-project/README.md), not in this folder.
+Each subdirectory includes an overview of its structure and the available SQL script. The portfolio's main database project, the omnichannel fashion store, is documented separately in [10-final-project](../10-final-project/README.md).
