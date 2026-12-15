@@ -122,7 +122,8 @@ El evento se verificó como ENABLED y la variable global `event_scheduler` como 
 | Consultas avanzadas y diagnóstico | Scripts 13 y 14 ejecutados sin errores |
 | Trazabilidad de los 20 ejercicios del curso | Documentada |
 | Plan de pruebas y guía de instalación | Documentados; las pruebas locales pendientes siguen identificadas |
-| Prueba funcional del procedimiento | Pendiente; no se ejecutó la operación que cambia ventas |\n| Revisión final de integridad y documentación | En curso |
+| Prueba funcional del procedimiento | Pendiente; no se ejecutó la operación que cambia ventas |
+| Revisión final de integridad y documentación | En curso |
 
 ### Curso
 - **Curso:** Programació amb SQL i bases de dades relacionals (IFCD47)
@@ -241,7 +242,8 @@ The event was verified as ENABLED and the global `event_scheduler` variable as O
 | Relational model (15 tables) | Diagram and specification available; final cross-check pending |
 | 1NF, 2NF and 3NF analysis | Documented |
 | DDL, constraints and sample data | Executed in MySQL |
-| Queries | Executed in MySQL |\n| Views | All three views were executed; `INFO_TABLAS` was rerun and its output verified |
+| Queries | Executed in MySQL |
+| Views | All three views were executed; `INFO_TABLAS` was rerun and its output verified |
 | Two UDFs and five triggers | Executed; trigger functional tests completed |
 | Stored procedure | Created; controlled functional test still pending |
 | Event and event_scheduler | Creation and configuration verified |
@@ -249,7 +251,8 @@ The event was verified as ENABLED and the global `event_scheduler` variable as O
 | Advanced queries and diagnostics | Scripts 13 and 14 executed without errors |
 | Traceability to the 20 course exercises | Documented |
 | Test plan and installation guide | Documented; pending local tests remain explicitly identified |
-| Stored procedure functional test | Pending; the operation that changes sales was not executed |\n| Final integrity and documentation review | In progress |
+| Stored procedure functional test | Pending; the operation that changes sales was not executed |
+| Final integrity and documentation review | In progress |
 
 ### Course
 - **Course:** Programació amb SQL i bases de dades relacionals (IFCD47)
