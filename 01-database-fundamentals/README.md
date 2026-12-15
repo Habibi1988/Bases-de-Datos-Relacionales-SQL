@@ -1,17 +1,19 @@
-# 01 — Fundamentos y diseño de bases de datos relacionales
+# 01 — Database Fundamentals
 
 ## Español
-Ejercicios y apuntes relacionados con los requisitos de información, el diseño conceptual de bases de datos y el ciclo de vida de los datos.
+Material de fundamentos sobre requisitos de información, diseño conceptual y ciclo de vida de los datos.
 
-### Materiales
-- Ejercicios 1 y 2 sobre el ciclo de vida de los datos. El documento fuente se ha revisado localmente; el original permanece en los materiales del curso de CIFO La Violeta.
+**Material disponible**
+- [Solución de los ejercicios 1 y 2 sobre el ciclo de vida de los datos (PDF)](olucion-Ejercicios-1-y-2-Ciclo-de-Vida-de-los-Datos.pdf)
+- [Documento editable (DOCX)](olucion-Ejercicios-1-y-2-Ciclo-de-Vida-de-los-Datos.docx)
 
-La ubicación de esta carpeta es provisional y podrá ajustarse para reflejar la correspondencia exacta con las unidades formativas indicadas por la docente.
+**Continuación:** los ejercicios prácticos de modelado se encuentran en [exercises/](../exercises/README.md).
 
 ## English
-Exercises and notes related to information requirements, conceptual database design and the data life cycle.
+Course material on information requirements, conceptual database design and the data life cycle.
 
-### Materials
-- Data life-cycle exercises 1 and 2. The source document has been reviewed locally; the original remains among the CIFO La Violeta course materials.
+**Available material**
+- [Data life-cycle exercises 1 and 2 (PDF)](olucion-Ejercicios-1-y-2-Ciclo-de-Vida-de-los-Datos.pdf)
+- [Editable document (DOCX)](olucion-Ejercicios-1-y-2-Ciclo-de-Vida-de-los-Datos.docx)
 
-The folder placement is provisional and may be adjusted to match the instructor's exact training-unit mapping.
+**Next:** practical modelling exercises are collected in [exercises/](../exercises/README.md).
