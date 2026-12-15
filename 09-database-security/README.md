@@ -1,7 +1,17 @@
-# 09 — Seguridad de bases de datos
+# 09 — Database Security
 
 ## Español
-Esta sección contendrá apuntes y ejercicios sobre usuarios, roles, permisos y control de acceso en MySQL. El contenido se añadirá cuando se estudien estos temas en el curso.
+Bloque dedicado a usuarios, roles, privilegios y control de acceso en MySQL.
+
+**Material práctico**
+- [Ejercicio 19 — Gestión de usuarios y privilegios](../exercises/exercise-19-MySQL-User-Management/README.md)
+- [Script 12 — Roles, usuarios y permisos del proyecto](../10-final-project/sql/12-users-and-roles.sql)
+- [Script 14 — Diagnóstico y validación](../10-final-project/sql/14-diagnostics-and-validation.sql)
 
 ## English
-This section will contain notes and exercises on MySQL users, roles, privileges and access control. Content will be added as these topics are covered in the course.
+Course block dedicated to MySQL users, roles, privileges and access control.
+
+**Practical material**
+- [Exercise 19 — MySQL user management and privileges](../exercises/exercise-19-MySQL-User-Management/README.md)
+- [Script 12 — Project roles, users and privileges](../10-final-project/sql/12-users-and-roles.sql)
+- [Script 14 — Diagnostics and validation](../10-final-project/sql/14-diagnostics-and-validation.sql)
