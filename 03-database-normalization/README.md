@@ -1,7 +1,21 @@
-# 03 — Normalización de bases de datos
+# 03 — Database Normalization
 
 ## Español
-Esta sección reúne apuntes, ejercicios prácticos y recursos sobre normalización de bases de datos relacionales. El contenido se añadirá a medida que avance el curso.
+Sección de referencia del curso sobre normalización de bases de datos relacionales y reducción de redundancia.
+
+**Aplicación práctica en este portafolio**
+- [Análisis de normalización del proyecto de tienda omnicanal](../10-final-project/documentation/Normalizacion-Tienda-Moda.md)
+- [Diagrama de normalización (SVG)](../10-final-project/documentation/Normalizacion-Tienda-Moda.svg)
+- [Modelo relacional de 15 tablas](../10-final-project/relational-model/Modelo-Relacional-Tienda-Moda.md)
+
+Los documentos enlazados muestran la aplicación de los criterios de normalización en el proyecto final.
 
 ## English
-This section contains notes, practical exercises and resources on relational database normalization. Content will be added as the course progresses.
+Course reference section on relational database normalization and redundancy reduction.
+
+**Practical application in this portfolio**
+- [Normalization analysis for the omnichannel fashion store](../10-final-project/documentation/Normalizacion-Tienda-Moda.md)
+- [Normalization diagram (SVG)](../10-final-project/documentation/Normalizacion-Tienda-Moda.svg)
+- [15-table relational model](../10-final-project/relational-model/Modelo-Relacional-Tienda-Moda.md)
+
+The linked documents demonstrate how normalization principles are applied in the final project.
