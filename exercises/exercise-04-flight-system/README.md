@@ -31,7 +31,7 @@ Este ejercicio describe un modelo Entidad–Relación, cardinalidades mínimas y
 - Cada escala referencia un vuelo y aeropuerto existentes.
 - Las cardinalidades mínimas de los aeropuertos dependen de la redacción exacta del requisito original.
 
-El diagrama E/R y el documento del modelo relacional se encuentran en esta carpeta.
+Archivos: [Diagrama E/R (PDF)](er-diagram/Exercise-4-Flight-System-ER-Diagram.pdf) · [Modelo relacional (PDF)](relational-model/Exercise-4-Flight-System-ER-and-Relational-Model.pdf) · [Esquema SQL](sql/schema.sql).
 
 ## English
 This exercise describes an Entity–Relationship model, minimum and maximum cardinalities, a relational schema, a relationship matrix and integrity constraints for a flight system.
@@ -64,4 +64,4 @@ This exercise describes an Entity–Relationship model, minimum and maximum card
 - Every stop references an existing flight and airport.
 - Minimum airport cardinalities depend on the exact wording of the original requirement.
 
-The E/R diagram and relational-model document are stored in this folder.
+Files: [E/R diagram (PDF)](er-diagram/Exercise-4-Flight-System-ER-Diagram.pdf) · [Relational model (PDF)](relational-model/Exercise-4-Flight-System-ER-and-Relational-Model.pdf) · [SQL schema](sql/schema.sql).
